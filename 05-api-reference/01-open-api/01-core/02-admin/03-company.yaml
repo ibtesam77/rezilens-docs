@@ -1,0 +1,436 @@
+openapi: 3.0.0
+info:
+  title: grc-core-admin
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /admin/company/package/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - package
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: { }
+  /admin/company/package/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - package
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                status:
+                  type: integer
+                type:
+                  type: string
+                expire:
+                  type: string
+                access:
+                  type: array
+                  items:
+                    type: string
+            example:
+              title: This is test 1
+              status: 1
+              type: limited
+              expire: +4 weeks
+              access:
+                - assessment-api-compliance-general
+                - assessment-api-maturity-general
+                - assessment-compliance-action-approve
+                - assessment-compliance-action-assign
+                - assessment-compliance-action-child
+                - assessment-compliance-action-done
+                - assessment-compliance-action-reassign
+                - assessment-compliance-action-reject
+                - assessment-compliance-action-save
+                - assessment-compliance-action-start
+                - assessment-compliance-action-submit
+  /admin/company/package/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - package
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                package_id:
+                  type: integer
+                title:
+                  type: string
+                status:
+                  type: integer
+                type:
+                  type: string
+                expire:
+                  type: string
+                access:
+                  type: array
+                  items:
+                    type: string
+            example:
+              package_id: 5
+              title: This is test 1 - Edit 1
+              status: 1
+              type: limited
+              expire: +4 weeks
+              access:
+                - assessment-api-compliance-general
+                - assessment-api-maturity-general
+  /admin/company/member/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - member
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                company_id:
+                  type: integer
+                limit:
+                  type: integer
+                page:
+                  type: integer
+            example:
+              company_id: 41
+              limit: 10
+              page: 1
+  /admin/company/member/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - member
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                company_id:
+                  type: integer
+                user_id:
+                  type: integer
+            example:
+              company_id: 1
+              user_id: 1
+  /admin/company/member/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - member
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                company_id:
+                  type: integer
+                user_id:
+                  type: integer
+                first_name:
+                  type: string
+                last_name:
+                  type: string
+            example:
+              company_id: 41
+              user_id: 57
+              first_name: Automation 3
+              last_name: Automation 3
+  /admin/company/member/view:
+    parameters: [ ]
+    post:
+      summary: view
+      tags:
+        - member
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                company_id:
+                  type: integer
+                user_id:
+                  type: integer
+            example:
+              company_id: 41
+              user_id: 57
+  /admin/company/team/member/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - team
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                limit:
+                  type: integer
+                page:
+                  type: integer
+            example:
+              limit: 10
+              page: 1
+  /admin/company/team/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - team
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                limit:
+                  type: integer
+                page:
+                  type: integer
+            example:
+              limit: 10
+              page: 1
+  /admin/company/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - company
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                limit:
+                  type: integer
+                page:
+                  type: integer
+            example:
+              limit: 10
+              page: 1
+  /admin/company/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - company
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                user_id:
+                  type: integer
+                industry_id:
+                  type: integer
+                package_id:
+                  type: integer
+            example:
+              title: Valentyn Movchan Company
+              user_id: 1071
+              industry_id: 1
+              package_id: 4
+  /admin/company/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - company
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                company_id:
+                  type: integer
+                title:
+                  type: string
+                text_description:
+                  type: string
+            example:
+              company_id: 1
+              title: Demo Bank 2
+              text_description: fsdfsrwe rwer we rwe rwe rwe rwe rwe r
+  /admin/company/report:
+    parameters: [ ]
+    post:
+      summary: report
+      tags:
+        - company
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                company_id:
+                  type: integer
+            example:
+              company_id: 2
+  /admin/company/package-update:
+    parameters: [ ]
+    post:
+      summary: package-update
+      tags:
+        - company
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                company_id:
+                  type: integer
+                package_id:
+                  type: integer
+                package_expire:
+                  type: string
+                  format: date
+            example:
+              company_id: 2
+              package_id: 4
+              package_expire: '2026-03-01'

@@ -1,0 +1,318 @@
+openapi: 3.0.0
+info:
+  title: grc-core-admin
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /user/authentication/login:
+    post:
+      summary: login
+      tags:
+        - authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  example: "testuser"
+                password:
+                  type: string
+                  format: password
+                  example: "secret123"
+              required:
+                - username
+                - password
+      responses:
+        '200':
+          description: Successful login
+        '401':
+          description: Unauthorized – invalid username or password
+  /user/authentication/logout:
+    parameters: [ ]
+    post:
+      summary: logout
+      tags:
+        - authentication
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /user/authentication/register:
+    parameters: [ ]
+    post:
+      summary: register
+      tags:
+        - authentication
+      parameters: [ ]
+      responses: { }
+  /user/authentication/refresh-token:
+    parameters: [ ]
+    post:
+      summary: refresh-token
+      tags:
+        - authentication
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+        - name: refresh-token
+          in: header
+          required: false
+          example: '{{REFRESH_TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /user/authentication/email/request:
+    parameters: [ ]
+    post:
+      summary: request
+      tags:
+        - authentication by email
+      parameters: [ ]
+      responses: { }
+  /user/authentication/email/verify:
+    parameters: [ ]
+    post:
+      summary: verify
+      tags:
+        - authentication by email
+      parameters: [ ]
+      responses: { }
+  /user/authentication/mobile/request:
+    parameters: [ ]
+    post:
+      summary: request
+      tags:
+        - authentication by mobile
+      parameters: [ ]
+      responses: { }
+  /user/authentication/mobile/verify:
+    parameters: [ ]
+    post:
+      summary: verify
+      tags:
+        - authentication by mobile
+      parameters: [ ]
+      responses: { }
+  /user/authentication/mfa/request:
+    parameters: [ ]
+    post:
+      summary: request
+      tags:
+        - multi factor authentication
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /user/authentication/mfa/verify:
+    parameters: [ ]
+    post:
+      summary: verify
+      tags:
+        - multi factor authentication
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /user/authentication/oauth/microsoft:
+    parameters: [ ]
+    post:
+      summary: request
+      tags:
+        - oauth authentication
+      parameters: [ ]
+      responses: { }
+  /user/authentication/oauth/google:
+    parameters: [ ]
+    post:
+      summary: request
+      tags:
+        - oauth authentication
+      parameters: [ ]
+      responses: { }
+  /user/authentication/oauth/verify:
+    parameters: [ ]
+    post:
+      summary: verify
+      tags:
+        - oauth authentication
+      parameters: [ ]
+      responses: { }
+  /user/authentication/oauth/setting:
+    parameters: [ ]
+    post:
+      summary: verify
+      tags:
+        - oauth authentication
+      parameters: [ ]
+      responses: { }
+
+
+  /user/password/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - password
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /user/password/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - password
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: >-
+            eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6InVzZXItYWNjZXNzLTctdDdlYzN1Mmh0cno2NzNnOSIsInVpZCI6IjciLCJpYXQiOjE2NDY3MjMyNjIsImV4cCI6MTY0NzkzMjg2MiwidHlwZSI6ImFjY2VzcyIsInJvbGVzIjpbIm1lbWJlciJdfQ.4s-eVUex-1rOOhoClhJbzKmujr48TFXZWR8QCdGe-ws
+          schema:
+            type: string
+      responses: { }
+  /user/profile/view:
+    parameters: [ ]
+    post:
+      summary: view
+      tags:
+        - profile
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: { }
+  /user/profile/history:
+    parameters: [ ]
+    post:
+      summary: history
+      tags:
+        - profile
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: { }
+  /user/profile/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - profile
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /user/profile/device-token:
+    parameters: [ ]
+    post:
+      summary: device-token
+      tags:
+        - profile
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: >-
+            eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6InVzZXItYWNjZXNzLTQtbXY0enl3NWRiYndzZjhnZyIsInVpZCI6IjQiLCJpYXQiOjE2NTc0MzM3NDIsImV4cCI6MTY1ODY0MzM0MiwidHlwZSI6ImFjY2VzcyJ9.kOG1W-M92NT2M2OEEwUu2mqBzcP5VdkiSW7R8nxdkcU
+          schema:
+            type: string
+      responses: { }
+  /user/captcha/recaptcha/verify:
+    parameters: [ ]
+    post:
+      summary: verify
+      tags:
+        - captcha
+      parameters: [ ]
+      responses: { }
+  /user/avatar/upload:
+    parameters: [ ]
+    post:
+      summary: upload
+      tags:
+        - avatar
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /user/security/csrf-token:
+    parameters: [ ]
+    post:
+      summary: csrf
+      tags:
+        - security
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                csrf_token:
+                  type: string
+                name:
+                  type: string
+            example:
+              csrf_token: 3c7e46995d2ef37e12227cb62110b1d17da80e7954be09d14152d280f6db5c95
+              name: asd

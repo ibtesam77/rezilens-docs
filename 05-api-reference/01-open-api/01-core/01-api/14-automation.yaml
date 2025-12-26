@@ -1,0 +1,247 @@
+openapi: 3.0.0
+info:
+  title: grc-core-api
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /automation/mapping/result:
+  parameters: []
+  post:
+    summary: result
+    tags:
+      - mapping
+    parameters:
+      - name: token
+        in: header
+        required: false
+        example: >-
+          eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6InVzZXItYWNjZXNzLTItMGFtcGp2cWNxbmIwbWNvbyIsInVpZCI6MiwiaWF0IjoxNzA5OTY3NTc5LCJleHAiOjE3MTAwNTM5NzksInR5cGUiOiJhY2Nlc3MiLCJpZGVudGl0eSI6IiIsImVtYWlsIjoiYWRtaW5AbXkuYWUiLCJuYW1lIjoiTHVjYXMgSm9obnNvbiIsImZpcnN0X25hbWUiOiJMdWNhcyIsImxhc3RfbmFtZSI6IkpvaG5zb24iLCJhdmF0YXIiOiIiLCJyb2xlcyI6WyJjb21wYW55YWRtaW4iLCJtZW1iZXIiLCJhZG1pbiJdfQ.Ui9aHnoYx_7MGDiewo7jeOH55msd_gYaVTMhOmn-0ko
+        schema:
+          type: string
+    responses: {}
+  /automation/mapping/setup:
+    parameters: []
+    post:
+      summary: setup
+      tags:
+        - mapping
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /automation/mapping/assessment:
+    parameters: []
+    post:
+      summary: assessment
+      tags:
+        - mapping
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: >-
+            eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6InVzZXItYWNjZXNzLTItejkzaW9uNmw0aWkxZjN4byIsInVpZCI6MiwiaWF0IjoxNzEwMTMzMzQyLCJleHAiOjE3MTAyMTk3NDIsInR5cGUiOiJhY2Nlc3MiLCJpZGVudGl0eSI6IiIsImVtYWlsIjoiYWRtaW5AbXkuYWUiLCJuYW1lIjoiTHVjYXMgSm9obnNvbiIsImZpcnN0X25hbWUiOiJMdWNhcyIsImxhc3RfbmFtZSI6IkpvaG5zb24iLCJhdmF0YXIiOiIiLCJyb2xlcyI6WyJjb21wYW55YWRtaW4iLCJtZW1iZXIiLCJhZG1pbiJdfQ.WfU53FQI-7eKJUwuF4ZPD2IE-n9sIzGOqx8_w-gwag0
+          schema:
+            type: string
+      responses: {}
+  /automation/workflow/run:
+    parameters: []
+    post:
+      summary: run
+      tags:
+        - workflow
+      parameters: []
+      responses: {}
+  /automation/agent/run:
+    parameters: []
+    post:
+      summary: run
+      tags:
+        - agent
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            deprecated: false
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema: {}
+            example:
+              prompt: agent_risk_analyst
+              source: risk
+              id: 746
+              slug: 01994c70-e814-7b99-9c95-14c066fb8138
+              title: Lack of available policies
+              state: register
+              category_main_title: Operational Risks
+              category_child_title: quality-control
+  /automation/list:
+    parameters: []
+    post:
+      summary: list
+      tags:
+        - automation
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type:
+                  type: string
+            example:
+              type: ai-task
+  /automation/add:
+    parameters: []
+    post:
+      summary: add
+      tags:
+        - automation
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                type:
+                  type: string
+                workflow:
+                  type: object
+                  properties:
+                    title:
+                      type: string
+                    level:
+                      type: string
+                    state:
+                      type: string
+                    strategy:
+                      type: string
+                    notification_to:
+                      type: integer
+                    notification_title:
+                      type: string
+                webhook_token:
+                  type: string
+                webhook_url:
+                  type: string
+                  format: uri
+            example:
+              title: Test 1 voltan
+              type: workflow
+              workflow:
+                title: dddd
+                level: medium
+                state: analyse
+                strategy: accept
+                notification_to: 2
+                notification_title: Hello my friend !
+              webhook_token: tokentest
+              webhook_url: https://localhost.test
+  /automation/update:
+    parameters: []
+    post:
+      summary: update
+      tags:
+        - automation
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                type:
+                  type: string
+                workflow:
+                  type: object
+                  properties:
+                    title:
+                      type: string
+                    level:
+                      type: string
+                    state:
+                      type: string
+                    strategy:
+                      type: string
+                    notification_to:
+                      type: integer
+                    notification_title:
+                      type: string
+                webhook_token:
+                  type: string
+                webhook_url:
+                  type: string
+                  format: uri
+            example:
+              title: Test 1 voltan
+              type: workflow
+              workflow:
+                title: dddd
+                level: medium
+                state: analyse
+                strategy: accept
+                notification_to: 2
+                notification_title: Hello my friend !
+              webhook_token: tokentest
+              webhook_url: https://localhost.test
+  /automation/detail:
+    parameters: []
+    post:
+      summary: detail
+      tags:
+        - automation
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+            example:
+              id: 12

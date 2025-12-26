@@ -1,0 +1,460 @@
+openapi: 3.0.0
+info:
+  title: grc-core-admin
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /risk/category/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - category
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /risk/category/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - category
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                parent_id:
+                  type: integer
+            example:
+              title: Test sub 2
+              description: sdfsdfsdfsdfsdfsdfsdfs
+              parent_id: 66
+  /risk/category/tree:
+    parameters: [ ]
+    post:
+      summary: tree
+      tags:
+        - category
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /risk/pestle/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - pestle
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /risk/ai/search:
+    parameters: [ ]
+    post:
+      summary: search
+      tags:
+        - ai
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /risk/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - risk
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /risk/assign:
+    parameters: [ ]
+    post:
+      summary: assign
+      tags:
+        - risk
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /risk/status:
+    parameters: [ ]
+    post:
+      summary: status
+      tags:
+        - risk
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+            example:
+              id: 1
+  /risk/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - risk
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                title:
+                  type: string
+                cia_type:
+                  type: string
+                state:
+                  type: string
+                analysis_formula_type:
+                  type: string
+                impact:
+                  type: integer
+                likelihood:
+                  type: integer
+                analysis_formula_item:
+                  type: integer
+                analysis_formula_result:
+                  type: string
+                asset:
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    owner:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        user_name:
+                          type: string
+                    type:
+                      type: string
+                    entry_mode:
+                      type: string
+                    group:
+                      type: array
+                      items:
+                        type: string
+                    tags:
+                      type: array
+                      items: { }
+                    location:
+                      type: object
+                      properties:
+                        title:
+                          type: string
+                        description:
+                          type: string
+                        address:
+                          type: string
+                        coordinates:
+                          type: array
+                          items:
+                            type: number
+                    parent:
+                      type: object
+                    value:
+                      nullable: true
+                    cost:
+                      type: string
+                    spec:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          title:
+                            type: string
+                          key:
+                            type: string
+                          value:
+                            type: string
+                            format: utc-millisec
+                          uniq:
+                            type: string
+                    companyId:
+                      type: integer
+                    updatedAt:
+                      type: integer
+                    createdAt:
+                      type: integer
+                    status:
+                      type: integer
+                    uuid:
+                      type: string
+                    by:
+                      type: object
+                      properties:
+                        email:
+                          type: string
+                          format: email
+                        user_id:
+                          type: integer
+                        first_name:
+                          type: string
+                        last_name:
+                          type: string
+                    id:
+                      type: string
+                threat:
+                  type: string
+                vulnerability:
+                  type: string
+                analysis_note:
+                  nullable: true
+            example:
+              id: 626
+              title: Loss of biodiversity affecting ecosystems.
+              cia_type: availability
+              state: analyse
+              analysis_formula_type: scoring-logic
+              impact: 1
+              likelihood: 1
+              analysis_formula_item: 413
+              analysis_formula_result: in-progress
+              asset:
+                name: 128GB HP Ram
+                owner:
+                  id: 89
+                  user_name: Sam Mokhtari
+                type: Tangible
+                entry_mode: System Entry
+                group:
+                  - Hardware
+                tags: [ ]
+                location:
+                  title: Dubai Data Center department
+                  description: no more information
+                  address: Dubai UAE
+                  coordinates:
+                    - 25.220557611867378
+                    - 55.2891963090307
+                parent: { }
+                value: null
+                cost: ''
+                spec:
+                  - title: External Asset ID
+                    key: external-asset-id
+                    value: '3'
+                    uniq: Server-hdd-1
+                companyId: 2
+                updatedAt: 1749038327869
+                createdAt: 1749037789048
+                status: 1
+                uuid: 19dce167-130c-4e77-83cf-008b934b0e58
+                by:
+                  email: admin@my.ae
+                  user_id: 2
+                  first_name: Lucas
+                  last_name: Johnson 2
+                id: 19dce167-130c-4e77-83cf-008b934b0e58
+              threat: Habitat destruction.
+              vulnerability: Weak biodiversity conservation efforts.
+              analysis_note: null
+  /risk/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - risk
+      parameters:
+        - name: ddd
+          in: query
+          required: false
+          example: dssdf
+          schema:
+            type: string
+        - name: dsfdsf
+          in: query
+          required: false
+          example: >-
+            The entity shall establish acceptance criteria for new information
+            systems, upgrades, and new versions, in addition to suitable tests
+            of the system(s) carried out during development and prior to
+            acceptance.
+          schema:
+            type: string
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                limit:
+                  type: integer
+                page:
+                  type: integer
+            example:
+              limit: 20
+              page: 1
+  /risk/analysis:
+    parameters: [ ]
+    post:
+      summary: analysis
+      tags:
+        - risk
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /risk/response:
+    parameters: [ ]
+    post:
+      summary: response
+      tags:
+        - risk
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /risk/profile:
+    parameters: [ ]
+    post:
+      summary: profile
+      tags:
+        - risk
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /risk/import:
+    parameters: [ ]
+    post:
+      summary: import
+      tags:
+        - risk
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /risk/export:
+    parameters: [ ]
+    post:
+      summary: export
+      tags:
+        - risk
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /risk/task:
+    parameters: [ ]
+    post:
+      summary: task
+      tags:
+        - risk
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /risk/track:
+    parameters: [ ]
+    post:
+      summary: track
+      tags:
+        - risk
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }

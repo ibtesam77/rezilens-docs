@@ -1,0 +1,105 @@
+openapi: 3.0.0
+info:
+  title: grc-core-api
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /improvement/task:
+  parameters: []
+  post:
+    summary: task
+    tags:
+      - improvement
+    parameters:
+      - name: token
+        in: header
+        required: false
+        example: '{{TOKEN}}'
+        schema:
+          type: string
+    responses: {}
+  /improvement/dashboard:
+    parameters: []
+    post:
+      summary: dashboard
+      tags:
+        - improvement
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                framework_id:
+                  type: array
+                  items: {}
+            example:
+              framework_id: []
+  /improvement/strategy:
+    parameters: []
+    post:
+      summary: strategy
+      tags:
+        - improvement
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /improvement/list:
+    parameters: []
+    post:
+      summary: list
+      tags:
+        - improvement
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                control_id:
+                  type: integer
+            example:
+              control_id: 3
+  /improvement/board:
+    parameters: []
+    post:
+      summary: board
+      tags:
+        - improvement
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}

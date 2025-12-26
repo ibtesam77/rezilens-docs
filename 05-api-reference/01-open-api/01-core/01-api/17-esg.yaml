@@ -1,0 +1,152 @@
+openapi: 3.0.0
+info:
+  title: grc-core-api
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /esg/dashboard:
+  parameters: []
+  post:
+    summary: dashboard
+    tags:
+      - esg
+    parameters:
+      - name: token
+        in: header
+        required: false
+        example: '{{TOKEN}}'
+        schema:
+          type: string
+    responses: {}
+    requestBody:
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              category_id:
+                type: integer
+          example:
+            category_id: 77
+  /esg/environment:
+    parameters: []
+    post:
+      summary: environment
+      tags:
+        - esg
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                category_id:
+                  type: integer
+            example:
+              category_id: 77
+  /esg/social:
+    parameters: []
+    post:
+      summary: social
+      tags:
+        - esg
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                category_id:
+                  type: integer
+            example:
+              category_id: 77
+  /esg/governance:
+    parameters: []
+    post:
+      summary: governance
+      tags:
+        - esg
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                category_id:
+                  type: integer
+            example:
+              category_id: 77
+  /esg/goals:
+    parameters: []
+    post:
+      summary: goals
+      tags:
+        - esg
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                category_id:
+                  type: integer
+            example:
+              category_id: 77
+  /esg/report:
+    parameters: []
+    post:
+      summary: report
+      tags:
+        - esg
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                category_id:
+                  type: integer
+            example:
+              category_id: 77

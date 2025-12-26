@@ -1,0 +1,56 @@
+openapi: 3.0.0
+info:
+  title: grc-core-api
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /notification/list:
+  parameters: []
+  post:
+    summary: list
+    tags:
+      - notification
+    parameters:
+      - name: token
+        in: header
+        required: false
+        example: '{{TOKEN}}'
+        schema:
+          type: string
+    responses: {}
+  /notification/count:
+    parameters: []
+    post:
+      summary: count
+      tags:
+        - notification
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /notification/update:
+    parameters: []
+    post:
+      summary: update
+      tags:
+        - notification
+      parameters:
+        - in: query
+          name: NewParameter
+          description: New parameter
+          required: true
+          schema:
+            type: string
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}

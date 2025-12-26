@@ -1,0 +1,38 @@
+openapi: 3.0.0
+info:
+  title: grc-core-admin
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /admin/governance/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - governance
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type:
+                  type: string
+                limit:
+                  type: integer
+                page:
+                  type: integer
+            example:
+              type: structure
+              limit: 1000
+              page: 1

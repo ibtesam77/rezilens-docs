@@ -1,0 +1,22 @@
+openapi: 3.0.0
+info:
+  title: grc-core-admin
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /admin/automation/workflow/runner:
+    parameters: []
+    post:
+      summary: runner
+      tags:
+        - workflow
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}

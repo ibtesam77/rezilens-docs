@@ -1,0 +1,272 @@
+openapi: 3.0.0
+info:
+  title: grc-core-api
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /maturity/overview/dashboard:
+    parameters: [ ]
+    post:
+      summary: dashboard
+      tags:
+        - overview
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: { }
+  /maturity/overview/project:
+    parameters: [ ]
+    post:
+      summary: project
+      tags:
+        - overview
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: { }
+  /maturity/project/setup:
+    parameters: [ ]
+    post:
+      summary: setup
+      tags:
+        - project
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                team:
+                  type: array
+                  items:
+                    type: integer
+                framework_id:
+                  type: integer
+                id:
+                  type: integer
+                model:
+                  type: string
+                domain:
+                  type: object
+                  properties:
+                    '1':
+                      type: object
+                      properties:
+                        domain_id:
+                          type: integer
+                        time_deadline:
+                          type: string
+                          format: date
+                        user_id:
+                          type: integer
+                    '2':
+                      type: object
+                      properties:
+                        domain_id:
+                          type: integer
+                        time_deadline:
+                          type: string
+                          format: date
+                        user_id:
+                          type: integer
+                    '3':
+                      type: object
+                      properties:
+                        domain_id:
+                          type: integer
+                        time_deadline:
+                          type: string
+                          format: date
+                        user_id:
+                          type: integer
+            example:
+              team:
+                - 50
+              framework_id: 1
+              id: 1
+              model: standard
+              domain:
+                '1':
+                  domain_id: 1
+                  time_deadline: '2024-11-25'
+                  user_id: 50
+                '2':
+                  domain_id: 2
+                  time_deadline: '2024-11-25'
+                  user_id: 50
+                '3':
+                  domain_id: 3
+                  time_deadline: '2024-11-25'
+                  user_id: 50
+  /maturity/project/model:
+    parameters: [ ]
+    post:
+      summary: model
+      tags:
+        - project
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /maturity/project/framework:
+    parameters: [ ]
+    post:
+      summary: framework
+      tags:
+        - project
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /maturity/project/domain:
+    parameters: [ ]
+    post:
+      summary: domain
+      tags:
+        - project
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: { }
+  /maturity/project/board:
+    parameters: [ ]
+    post:
+      summary: board
+      tags:
+        - project
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: { }
+  /maturity/project/approved:
+    parameters: [ ]
+    post:
+      summary: approved
+      tags:
+        - project
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: { }
+  /maturity/report/dashboard:
+    parameters: [ ]
+    post:
+      summary: dashboard
+      tags:
+        - project
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: { }
+  /maturity/plan/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - plan
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /maturity/plan/implemented:
+    parameters: [ ]
+    post:
+      summary: implemented
+      tags:
+        - plan
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: { }

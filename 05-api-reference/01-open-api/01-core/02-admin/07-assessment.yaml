@@ -1,0 +1,1067 @@
+openapi: 3.0.0
+info:
+  title: grc-core-admin
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /admin/assessment/activation/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - activation
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                page:
+                  type: integer
+            example:
+              page: 1
+  /admin/assessment/activation/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - activation
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                stock_count:
+                  type: integer
+                framework_id:
+                  type: integer
+            example:
+              code: aaaa-bbbb-cccc-1139
+              stock_count: 100
+              framework_id: 1
+  /admin/assessment/activation/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - activation
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                stock_count:
+                  type: integer
+                status:
+                  type: integer
+            example:
+              id: 1
+              stock_count: 100
+              status: 1
+  /admin/assessment/import/json:
+    parameters: [ ]
+    post:
+      summary: json
+      tags:
+        - import
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /admin/assessment/framework/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - framework
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                page:
+                  type: integer
+                limit:
+                  type: integer
+            example:
+              page: 1
+              limit: 25
+  /admin/assessment/framework/list-light:
+    parameters: [ ]
+    post:
+      summary: list-light
+      tags:
+        - framework
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: { }
+  /admin/assessment/framework/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - framework
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                slug:
+                  type: string
+                square_image:
+                  type: string
+                circle_image:
+                  type: string
+            example:
+              title: AI Mww
+              slug: ai-mww
+              square_image: URL
+              circle_image: URL
+  /admin/assessment/framework/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - framework
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                title:
+                  type: string
+                square_image:
+                  type: string
+                circle_image:
+                  type: string
+            example:
+              id: 1013
+              title: AI XXXX
+              square_image: UR2L
+              circle_image: URL3
+  /admin/assessment/domain/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - domain
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                page:
+                  type: integer
+                limit:
+                  type: integer
+                framework_id:
+                  type: integer
+            example:
+              page: 1
+              limit: 25
+              framework_id: 2
+  /admin/assessment/domain/list-light:
+    parameters: [ ]
+    post:
+      summary: list-light
+      tags:
+        - domain
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                framework_id:
+                  type: integer
+            example:
+              framework_id: 1
+  /admin/assessment/domain/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - domain
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                framework_id:
+                  type: integer
+            example:
+              title: AI domain 2
+              framework_id: 23
+  /admin/assessment/domain/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - domain
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                title:
+                  type: string
+            example:
+              id: 19
+              title: AI domain 2sd fsd fs fd
+  /admin/assessment/control/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - control
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                page:
+                  type: integer
+                limit:
+                  type: integer
+                framework_id:
+                  type: integer
+            example:
+              page: 1
+              limit: 25
+              framework_id: 2
+  /admin/assessment/control/list-light:
+    parameters: [ ]
+    post:
+      summary: list-light
+      tags:
+        - control
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                framework_id:
+                  type: integer
+            example:
+              framework_id: 1
+  /admin/assessment/control/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - control
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                framework_id:
+                  type: integer
+                domain_id:
+                  type: integer
+            example:
+              title: AI control 4453
+              framework_id: 1
+              domain_id: 3
+  /admin/assessment/control/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - control
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                title:
+                  type: string
+                number:
+                  type: string
+            example:
+              id: 1164
+              title: AI control 2 - edit q
+              number: A233
+  /admin/assessment/improvement/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - improvement
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                page:
+                  type: integer
+                limit:
+                  type: integer
+                framework_id:
+                  type: integer
+            example:
+              page: 1
+              limit: 25
+              framework_id: 2
+  /admin/assessment/improvement/list-light:
+    parameters: [ ]
+    post:
+      summary: list-light
+      tags:
+        - improvement
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                framework_id:
+                  type: integer
+            example:
+              framework_id: 1
+  /admin/assessment/improvement/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - improvement
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                framework_id:
+                  type: integer
+                domain_id:
+                  type: integer
+            example:
+              title: AI control 4453
+              framework_id: 1
+              domain_id: 3
+  /admin/assessment/improvement/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - improvement
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                title:
+                  type: string
+                number:
+                  type: string
+            example:
+              id: 1164
+              title: AI control 2 - edit q
+              number: A233
+  /admin/assessment/audit/template/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - audit
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                page:
+                  type: integer
+                limit:
+                  type: integer
+            example:
+              page: 1
+              limit: 25
+  /admin/assessment/audit/template/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - audit
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                slug:
+                  type: string
+                title:
+                  type: string
+                framework_id:
+                  type: integer
+                status:
+                  type: integer
+            example:
+              slug: xxx
+              title: xxx
+              framework_id: 1
+              status: 1
+  /admin/assessment/audit/template/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - audit
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                slug:
+                  type: string
+                title:
+                  type: string
+                framework_id:
+                  type: integer
+                status:
+                  type: integer
+            example:
+              id: 1
+              slug: xxx
+              title: xxx
+              framework_id: 1
+              status: 1
+  /admin/assessment/audit/checklist/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - audit
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                page:
+                  type: integer
+                limit:
+                  type: integer
+            example:
+              page: 1
+              limit: 25
+  /admin/assessment/audit/checklist/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - audit
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: { }
+  /admin/assessment/audit/checklist/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - audit
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: { }
+  /admin/assessment/context/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - context
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                source:
+                  type: string
+                page:
+                  type: integer
+                limit:
+                  type: integer
+                parent_slug:
+                  type: string
+            example:
+              source: terminology_item
+              page: 1
+              limit: 10
+              parent_slug: methodology-criticality-list
+  /admin/assessment/context/list-light:
+    parameters: [ ]
+    post:
+      summary: list-light
+      tags:
+        - context
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: { }
+  /admin/assessment/context/get:
+    parameters: [ ]
+    post:
+      summary: get
+      tags:
+        - context
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                slug:
+                  type: string
+            example:
+              slug: 0197055c-acce-7b13-9a98-f892c0f5ba27
+  /admin/assessment/context/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - context
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                source:
+                  type: string
+                title:
+                  type: string
+                slug:
+                  type: string
+                description:
+                  nullable: true
+                tags:
+                  type: array
+                  items: { }
+                template:
+                  type: object
+                  properties:
+                    schema:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                          type:
+                            type: string
+                          props:
+                            type: object
+                            properties:
+                              name:
+                                type: string
+                              step:
+                                type: integer
+                              type:
+                                type: string
+                              label:
+                                type: string
+                              widths:
+                                type: object
+                                properties:
+                                  mobile:
+                                    type: integer
+                                  tablet:
+                                    type: integer
+                                  desktop:
+                                    type: integer
+                              disabled:
+                                type: boolean
+                              readonly:
+                                type: boolean
+                              customKey:
+                                type: string
+                              conditional:
+                                type: object
+                                properties:
+                                  field:
+                                    type: string
+                                  value:
+                                    type: string
+                                  enabled:
+                                    type: boolean
+                              placeholder:
+                                type: string
+                              validationRules:
+                                type: string
+                    direction:
+                      type: string
+                    webhook_url:
+                      type: string
+                      format: uri
+                    webhook_token:
+                      nullable: true
+            example:
+              source: form
+              title: Methodology
+              slug: methodology
+              description: null
+              tags: [ ]
+              template:
+                schema:
+                  - id: 1756116808016
+                    type: InputElement
+                    props:
+                      name: input_1756116808016
+                      step: 0
+                      type: text
+                      label: Title
+                      widths:
+                        mobile: 12
+                        tablet: 12
+                        desktop: 12
+                      disabled: false
+                      readonly: false
+                      customKey: title
+                      conditional:
+                        field: ''
+                        value: ''
+                        enabled: false
+                      placeholder: Enter text
+                      validationRules: required
+                  - id: 1756117789013
+                    type: SelectElement
+                    props:
+                      label: Criticality
+                      customKey: c
+                      name: dropdown_1756117789013
+                      options:
+                        - id: 143
+                          slug: 0198e0bb-7d94-7fc1-b92a-130f0a9b7ac4
+                          title: Low
+                          source: terminology_item
+                          parent_id: 0
+                          parent_slug: methodology-criticality-list
+                          status: 1
+                          company_id: 0
+                          user_id: 0
+                          time_create: 1756117040
+                          time_update: 1756117040
+                          time_create_view: 2025/08/25 14:17:20
+                          time_update_view: 2025/08/25 14:17:20
+                          key: low
+                          code: null
+                          value: null
+                          meta: null
+                          description: null
+                        - id: 142
+                          slug: 0198e0bb-6373-75d7-a96d-143cc9fd0aba
+                          title: Medium
+                          source: terminology_item
+                          parent_id: 0
+                          parent_slug: methodology-criticality-list
+                          status: 1
+                          company_id: 0
+                          user_id: 0
+                          time_create: 1756117033
+                          time_update: 1756117033
+                          time_create_view: 2025/08/25 14:17:13
+                          time_update_view: 2025/08/25 14:17:13
+                          key: medium
+                          code: null
+                          value: null
+                          meta: null
+                          description: null
+                        - id: 141
+                          slug: 0198e0bb-40ba-7280-9866-eb23f1ba5700
+                          title: High
+                          source: terminology_item
+                          parent_id: 0
+                          parent_slug: methodology-criticality-list
+                          status: 1
+                          company_id: 0
+                          user_id: 0
+                          time_create: 1756117024
+                          time_update: 1756117024
+                          time_create_view: 2025/08/25 14:17:04
+                          time_update_view: 2025/08/25 14:17:04
+                          key: high
+                          code: null
+                          value: null
+                          meta: null
+                          description: null
+                        - id: 140
+                          slug: 0198e0bb-2358-7c31-9768-b152ca5af5cc
+                          title: Critical
+                          source: terminology_item
+                          parent_id: 0
+                          parent_slug: methodology-criticality-list
+                          status: 1
+                          company_id: 0
+                          user_id: 0
+                          time_create: 1756117017
+                          time_update: 1756117017
+                          time_create_view: 2025/08/25 14:16:57
+                          time_update_view: 2025/08/25 14:16:57
+                          key: critical
+                          code: null
+                          value: null
+                          meta: null
+                          description: null
+                      value:
+                        id: 139
+                        slug: methodology-criticality-list
+                        title: Methodology Criticality List
+                        source: terminology
+                        parent_id: 0
+                        parent_slug: null
+                        status: 1
+                        company_id: 0
+                        user_id: 0
+                        time_create: 1756116978
+                        time_update: 1756116978
+                        time_create_view: 2025/08/25 14:16:18
+                        time_update_view: 2025/08/25 14:16:18
+                        type: custom
+                        ns: null
+                        tags: null
+                        items: null
+                      placeholder: Selecta Option
+                      multiple: false
+                      validationRules: ''
+                      widths:
+                        mobile: 12
+                        tablet: 12
+                        desktop: 12
+                      readonly: false
+                      disabled: false
+                      step: 0
+                      conditional:
+                        enabled: false
+                        field: ''
+                        value: ''
+                direction: ltr
+                webhook_url: https://methodology.test
+                webhook_token: null
+  /admin/assessment/context/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - context
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                title:
+                  type: string
+            example:
+              id: 3
+              title: Form sample 32
+  /admin/assessment/home:
+    parameters: [ ]
+    post:
+      summary: home
+      tags:
+        - home
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }

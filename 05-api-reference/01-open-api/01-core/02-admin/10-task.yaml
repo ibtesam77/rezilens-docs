@@ -1,0 +1,68 @@
+openapi: 3.0.0
+info:
+  title: grc-core-admin
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /admin/task/list:
+    parameters: []
+    post:
+      summary: list
+      tags:
+        - task
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                page:
+                  type: integer
+                limit:
+                  type: integer
+            example:
+              page: 2
+              limit: 20
+  /admin/task/update:
+    parameters: []
+    post:
+      summary: update
+      tags:
+        - task
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                state:
+                  type: string
+                answer_int:
+                  type: integer
+                answer_string:
+                  type: string
+            example:
+              id: 2674
+              state: todo
+              answer_int: 50
+              answer_string: partially

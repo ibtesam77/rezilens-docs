@@ -1,0 +1,519 @@
+openapi: 3.0.0
+info:
+  title: grc-core-admin
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /assessment/framework/import:
+    parameters: [ ]
+    post:
+      summary: import
+      tags:
+        - framework
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            deprecated: false
+      responses: { }
+  /assessment/framework/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - framework
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                data:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      number:
+                        nullable: true
+                      title:
+                        type: string
+                      domain_title:
+                        type: string
+            example:
+              title: Test framework
+              description: ''
+              data:
+                - number: A.5.1
+                  title: This is title
+                  domain_title: Domain title
+
+  /assessment/framework/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - framework
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /assessment/framework/activation:
+    parameters: [ ]
+    post:
+      summary: activation
+      tags:
+        - framework
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /assessment/framework/switch:
+    parameters: [ ]
+    post:
+      summary: switch
+      tags:
+        - framework
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /assessment/domain/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - domain
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /assessment/domain/list-light:
+    parameters: [ ]
+    post:
+      summary: list-light
+      tags:
+        - domain
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /assessment/general/home:
+    parameters: [ ]
+    post:
+      summary: home
+      tags:
+        - general
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /assessment/general/init:
+    parameters: [ ]
+    post:
+      summary: init
+      tags:
+        - general
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+        - name: Authorization
+          in: header
+          required: false
+          example: Bearer {{TOKEN}}
+          schema:
+            type: string
+      responses: { }
+  /assessment/general/configuration:
+    parameters: [ ]
+    post:
+      summary: configuration
+      tags:
+        - general
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /assessment/control/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - control
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /assessment/control/list-light:
+    parameters: [ ]
+    post:
+      summary: list-light
+      tags:
+        - control
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /assessment/evidence/dashboard:
+    parameters: [ ]
+    post:
+      summary: dashboard
+      tags:
+        - evidence
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /assessment/evidence/parse:
+    parameters: [ ]
+    post:
+      summary: parse
+      tags:
+        - evidence
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /assessment/category/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - category
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /assessment/category/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - category
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                source:
+                  type: string
+                description:
+                  type: string
+                parent_id:
+                  type: integer
+            example:
+              title: Test sub 2
+              source: evidence-folder
+              description: sdfsdfsdfsdfsdfsdfsdfs
+              parent_id: 0
+  /risk/category/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - category
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                title:
+                  type: string
+                description:
+                  type: string
+            example:
+              id: 69
+              title: Test sub 44444
+              description: x4
+  /assessment/category/tree:
+    parameters: [ ]
+    post:
+      summary: tree
+      tags:
+        - category
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                source:
+                  type: string
+            example:
+              source: evidence-folder
+  /assessment/context/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - context
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses:
+        '200':
+          headers:
+            Host:
+              schema:
+                type: string
+              example: localhost:8080
+            Date:
+              schema:
+                type: string
+              example: Mon, 01 Sep 2025 14:14:34 GMT
+            Connection:
+              schema:
+                type: string
+              example: close
+            Content-Type:
+              schema:
+                type: string
+              example: application/json
+            Content-Security-Policy:
+              schema:
+                type: string
+              example: >-
+                default-src 'self'; script-src 'self' 'unsafe-inline'
+                'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self'
+                data:; font-src 'self'; connect-src 'self'; frame-ancestors
+                'none'; base-uri 'self'; form-action 'self';
+            Strict-Transport-Security:
+              schema:
+                type: string
+              example: max-age=31536000; includeSubDomains; preload
+            X-Content-Type-Options:
+              schema:
+                type: string
+              example: nosniff
+            X-Frame-Options:
+              schema:
+                type: string
+              example: DENY
+            Referrer-Policy:
+              schema:
+                type: string
+              example: no-referrer
+            Permissions-Policy:
+              schema:
+                type: string
+              example: >-
+                geolocation=(), microphone=(), camera=(), fullscreen=(),
+                payment=(), usb=(), vibrate=(), sync-xhr=()
+            X-XSS-Protection:
+              schema:
+                type: integer
+              example: 1; mode=block
+            X-Permitted-Cross-Domain-Policies:
+              schema:
+                type: string
+              example: none
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+              example: '*'
+            Access-Control-Allow-Methods:
+              schema:
+                type: string
+              example: POST, GET
+            Access-Control-Allow-Headers:
+              schema:
+                type: string
+              example: Content-Type, Authorization, token
+            Access-Control-Max-Age:
+              schema:
+                type: integer
+              example: '3600'
+            Expect-CT:
+              schema:
+                type: string
+              example: max-age=86400, enforce
+            Cache-Control:
+              schema:
+                type: string
+              example: must-revalidate, no-cache, no-store, proxy-revalidate
+            X-Download-Options:
+              schema:
+                type: string
+              example: noopen
+            Content-Encoding:
+              schema:
+                type: string
+              example: gzip
+            Content-Length:
+              schema:
+                type: integer
+              example: '58964'
+          description: list
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                limit:
+                  type: integer
+                page:
+                  type: integer
+                plan_id:
+                  type: integer
+                type:
+                  type: string
+                source:
+                  type: string
+                slug:
+                  type: array
+                  items:
+                    type: string
+            example:
+              limit: 1000
+              page: 1
+              plan_id: 2
+              type: maturity
+              source: widgets
+              slug:
+                - widget-answer
+  /assessment/context/list-light:
+    parameters: [ ]
+    post:
+      summary: list-light
+      tags:
+        - context
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: { }
+  /assessment/context/get:
+    parameters: [ ]
+    post:
+      summary: get
+      tags:
+        - context
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                slug:
+                  type: string
+            example:
+              slug: 0197055c-acce-7b13-9a98-f892c0f5ba27

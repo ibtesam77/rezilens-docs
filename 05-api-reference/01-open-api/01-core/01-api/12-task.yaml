@@ -1,0 +1,106 @@
+openapi: 3.0.0
+info:
+  title: grc-core-admin
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /task/assign:
+    parameters: [ ]
+    post:
+      summary: assign
+      tags:
+        - task
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: >-
+            eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6InVzZXItYWNjZXNzLTItaXpwYmZxMHNwMXIzNTN6biIsInVpZCI6MiwiaWF0IjoxNjk0MjU3NzAyLCJleHAiOjE2OTQzNDQxMDIsInR5cGUiOiJhY2Nlc3MiLCJpZGVudGl0eSI6IiIsImVtYWlsIjoiZGVtb0ByZXppbGVucy5hZSIsIm5hbWUiOiJEZW1vIFJlemlsZW5zIiwiZmlyc3RfbmFtZSI6IkRlbW8iLCJsYXN0X25hbWUiOiJSZXppbGVucyIsImF2YXRhciI6IiIsInJvbGVzIjpbImNvbXBhbnlhZG1pbiIsIm1lbWJlciJdfQ.F1PkRRKlHByYy0m41c7kAblXPJarQzsIAOIvrAL2M-U
+          schema:
+            type: string
+      responses: { }
+  /task/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - task
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                state:
+                  type: string
+                note:
+                  type: string
+            example:
+              id: 3
+              state: approve
+              note: ''
+  /task/status:
+    parameters: [ ]
+    post:
+      summary: status
+      tags:
+        - task
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /task/board:
+    parameters: [ ]
+    post:
+      summary: board
+      tags:
+        - task
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                section:
+                  type: string
+                framework_id:
+                  type: integer
+                title:
+                  nullable: true
+                item_type:
+                  type: string
+                state:
+                  nullable: true
+                domain_id:
+                  nullable: true
+            example:
+              section: task_list
+              framework_id: 2
+              title: null
+              item_type: compliance
+              state: null
+              domain_id: null

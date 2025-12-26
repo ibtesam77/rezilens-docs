@@ -1,0 +1,318 @@
+openapi: 3.0.0
+info:
+  title: grc-core-admin
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /partner/client/member/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - partner
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: { }
+  /partner/client/member/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - partner
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /partner/client/member/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - partner
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                company_id:
+                  type: integer
+                user_id:
+                  type: integer
+                first_name:
+                  type: string
+                last_name:
+                  type: string
+            example:
+              company_id: 51
+              user_id: 112
+              first_name: Javad 22
+              last_name: Karimi 22
+  /partner/client/package/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - partner
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /partner/client/package/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - partner
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /partner/client/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - partner
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /partner/client/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - partner
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /partner/client/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - partner
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                company_id:
+                  type: integer
+                industry_id:
+                  type: integer
+                title:
+                  type: string
+                company_phone:
+                  type: string
+                  format: utc-millisec
+                company_email:
+                  type: string
+                  format: email
+                company_website:
+                  type: string
+                  format: uri
+            example:
+              company_id: 51
+              industry_id: 7
+              title: Karimi Co 01a
+              company_phone: '02165365800'
+              company_email: co@kerloper.com
+              company_website: https://www.kerloper.com
+  /partner/report/overview:
+    parameters: [ ]
+    post:
+      summary: overview
+      tags:
+        - partner
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /partner/report/audit:
+    parameters: [ ]
+    post:
+      summary: audit
+      tags:
+        - partner
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /partner/report/compliance:
+    parameters: [ ]
+    post:
+      summary: compliance
+      tags:
+        - partner
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /partner/report/improvement:
+    parameters: [ ]
+    post:
+      summary: improvement
+      tags:
+        - partner
+      parameters:
+        - name: token
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /partner/report/maturity:
+    parameters: [ ]
+    post:
+      summary: maturity
+      tags:
+        - partner
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /partner/report/risk:
+    parameters: [ ]
+    post:
+      summary: risk
+      tags:
+        - partner
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /partner/report/task:
+    parameters: [ ]
+    post:
+      summary: task
+      tags:
+        - partner
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /:
+    parameters: [ ]
+    post:
+      summary: overview
+      tags:
+        - partner
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /partner/sales/framework:
+    parameters: [ ]
+    post:
+      summary: framework
+      tags:
+        - partner
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /partner/home:
+    parameters: [ ]
+    post:
+      summary: home
+      tags:
+        - partner
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }

@@ -1,0 +1,137 @@
+openapi: 3.0.0
+info:
+  title: grc-core-api
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /media/company/add-private:
+  parameters: []
+  post:
+    summary: add-private
+    tags:
+      - media
+    parameters:
+      - name: token
+        in: header
+        required: false
+        example: '{{TOKEN}}'
+        schema:
+          type: string
+    responses: {}
+  /media/add-public:
+    parameters: []
+    post:
+      summary: add-public
+      tags:
+        - media
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: >-
+            eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6InVzZXItYWNjZXNzLTEtc3czZnFndnNxYTZzNjRkYiIsInVpZCI6MSwiaWF0IjoxNjkwODc0NDA4LCJleHAiOjE2OTIwODQwMDgsInR5cGUiOiJhY2Nlc3MifQ.AoHsniUP9v7x4VLiInFEpXAjKFe1SCgmZ6qDVKwqgeY
+          schema:
+            type: string
+      responses: {}
+  /media/company/get:
+    parameters: []
+    post:
+      summary: get
+      tags:
+        - media
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /media/company/list:
+    parameters: []
+    post:
+      summary: list
+      tags:
+        - media
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /media/company/stream:
+    parameters: []
+    post:
+      summary: stream
+      tags:
+        - media
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+            example:
+              id: 5
+  /media/company/update:
+    parameters: []
+    post:
+      summary: update
+      tags:
+        - media
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+            example:
+              id: 5
+  /media/company/delete:
+    parameters: []
+    post:
+      summary: delete
+      tags:
+        - media
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+            example:
+              id: 19

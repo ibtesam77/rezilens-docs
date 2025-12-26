@@ -1,0 +1,77 @@
+openapi: 3.0.0
+info:
+  title: grc-core-admin
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /admin/logger/system/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - system
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                page:
+                  type: integer
+                limit:
+                  type: integer
+            example:
+              page: 1
+              limit: 2
+  /admin/logger/user/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - user
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /admin/logger/history/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - history
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /admin/logger/manage/repository:
+    parameters: [ ]
+    post:
+      summary: response
+      tags:
+        - manage
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }

@@ -1,0 +1,422 @@
+openapi: 3.0.0
+info:
+  title: grc-core-installer
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /admin/core/installer:
+    parameters: []
+    post:
+      summary: core-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/user/installer:
+    parameters: []
+    post:
+      summary: user-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/notification/installer:
+    parameters: []
+    post:
+      summary: notification-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/media/installer:
+    parameters: []
+    post:
+      summary: media-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/logger/installer:
+    parameters: []
+    post:
+      summary: logger-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /admin/company/installer:
+    parameters: []
+    post:
+      summary: company-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/nexus/installer:
+    parameters: []
+    post:
+      summary: nexus-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/assessment/installer:
+    parameters: []
+    post:
+      summary: assessment-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/governance/installer:
+    parameters: []
+    post:
+      summary: governance-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/risk/installer:
+    parameters: []
+    post:
+      summary: risk-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/compliance/installer:
+    parameters: []
+    post:
+      summary: compliance-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/audit/installer:
+    parameters: []
+    post:
+      summary: audit-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/improvement/installer:
+    parameters: []
+    post:
+      summary: improvement-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/maturity/installer:
+    parameters: []
+    post:
+      summary: maturity-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/task/installer:
+    parameters: []
+    post:
+      summary: task-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/issue/installer:
+    parameters: []
+    post:
+      summary: issue-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/automation/installer:
+    parameters: []
+    post:
+      summary: automation-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/ai/installer:
+    parameters: []
+    post:
+      summary: ai-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/report/installer:
+    parameters: []
+    post:
+      summary: report-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/partner/installer:
+    parameters: []
+    post:
+      summary: partner-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /admin/esg/installer:
+    parameters: []
+    post:
+      summary: esg-installer
+      tags:
+        - installer
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}

@@ -1,0 +1,430 @@
+{
+  "_id": {
+    "$oid": "69028d1765f12b88adfdc91b"
+  },
+  "company_id": {
+    "$numberLong": "2"
+  },
+  "collection": "company_00110",
+  "score": 0.7699999809265137,
+  "jobId": "b4f19034-f602-4b6e-4c35-a8a68043cd87",
+  "filter_search": {
+    "docs": "evidences"
+  },
+  "title": "",
+  "controls": [
+    {
+      "id": 0,
+      "item_id": {
+        "$numberLong": "207"
+      },
+      "title": "A.8.34 - Protection of Information Systems During Audit Testing",
+      "framework_title": "ISO/IEC 27001:2022",
+      "description": "",
+      "type": "",
+      "framework_id": 0,
+      "ai_result": {
+        "doc_base": [
+          {
+            "summary": "This response analyzes two documents against ISO 27001 control A.8.34, assessing their coverage of safeguarding information systems during audit testing.  It evaluates the extent to which the documents demonstrate controls to prevent unauthorized access, data compromise, and disruptions during audit activities.",
+            "mappings": [
+              {
+                "source_type": "vector_search",
+                "similarity_score": 0.838365,
+                "evidence_text": "To prevent any disruption to production systems, a replica of the network configuration was deployed in a virtualized lab environment...Audit scripts and scanning tools were executed exclusively in the lab. No direct access to live systems was permitted.",
+                "document_id": null,
+                "framework": "ISO 27001",
+                "confidence": 0.9,
+                "control_id": "A.8.34",
+                "control_title": "Protection of information systems during audit testing",
+                "relationship": "equivalent"
+              },
+              {
+                "relationship": "partial overlap",
+                "source_type": "vector_search",
+                "similarity_score": 0.798829,
+                "framework": "ISO 27001",
+                "control_id": "A.8.34",
+                "control_title": "Protection of information systems during audit testing",
+                "confidence": 0.75,
+                "evidence_text": "production data was never used directly. Instead, a sanitized dataset was generated using the organization’s data anonymization tool, which replaces sensitive values (names, IDs, financial records) with random placeholders.",
+                "document_id": null
+              }
+            ],
+            "conclusion": "The first document demonstrates a strong alignment with the target control by detailing measures to prevent disruption and unauthorized access during audits through the use of a secure lab environment. The second document demonstrates partial overlap by focusing on data protection during testing but does not explicitly address the audit testing context of the control. Both documents show efforts to prevent data compromise, aligning with the intent of the ISO control."
+          }
+        ],
+        "inference": [
+          {
+            "mappings": [
+              {
+                "confidence": 0.7,
+                "source_type": "inferred",
+                "evidence_text": "NIST 800-53 AU-6 includes controls to review and analyze audit logs, aligning with the need to protect systems during audits to ensure audit trails are protected and audit processes do not introduce vulnerabilities. Protecting the audit process is inherently linked to ensuring the integrity of audit data and the availability of systems being audited.",
+                "document_id": null,
+                "framework": "NIST 800-53",
+                "control_id": "AU-6",
+                "control_title": "Audit Review, Analysis, and Reporting",
+                "relationship": "related",
+                "similarity_score": null
+              },
+              {
+                "framework": "CIS Controls v8",
+                "source_type": "inferred",
+                "document_id": null,
+                "similarity_score": null,
+                "control_id": "18.3",
+                "control_title": "Implement Audit Log Storage, Retention, and Protection",
+                "relationship": "related",
+                "confidence": 0.6,
+                "evidence_text": "CIS Controls 18.3 emphasizes protecting audit logs, which is a key aspect of protecting information systems during audits. Ensuring the integrity and confidentiality of audit logs directly supports the objective of preventing data compromise during audit activities."
+              },
+              {
+                "confidence": 0.5,
+                "source_type": "inferred",
+                "evidence_text": "While not directly equivalent, SOC 2 CC6.1, which relates to change management, contributes to the protection of systems during audit testing. Properly managed changes help prevent unintended vulnerabilities from being introduced during audit activities that could compromise the system, thereby aligning with the overall goals of ISO 27001 A.8.34.",
+                "document_id": null,
+                "similarity_score": null,
+                "framework": "SOC 2",
+                "control_id": "CC6.1",
+                "control_title": "The entity develops and follows policies and procedures to manage change.",
+                "relationship": "related"
+              }
+            ],
+            "conclusion": "The mappings highlight that the protection of systems during audit testing is addressed by different frameworks through a combination of audit review, audit log protection, and change management processes. These controls collectively ensure the integrity and security of systems and data during audit procedures.",
+            "summary": "This outlines the protection of information systems during audit testing to prevent unauthorized access, data compromise, and disruptions."
+          }
+        ]
+      },
+      "evidences": {
+        "findings": [
+          {
+            "vectorid": "019a10a4-c3b2-7261-a82f-dc83ec9d726c",
+            "text": "#### *Evidence: Secure Audit of Network Configuration Using Simulated Environment*\n\nOn **October 20, 2025**, the internal audit team performed a **network configuration audit** targeting firewall and switch security policies. To prevent any disruption to production systems, a **replica of the network configuration** was deployed in a **virtualized lab environment** running on the organization’s internal VMware infrastructure.\n\nThe audit scripts and scanning tools (Nmap, OpenVAS, and internal compliance scripts) were executed exclusively in the lab. No direct access to live systems was permitted. Configuration backups from production were sanitized before import — all IP addresses and sensitive routing information were replaced with test equivalents.\n\nAudit credentials were time-bound, generated specifically for the testing period, and revoked immediately afterward. All audit logs and tool outputs were stored in an encrypted audit workspace (`\\\\auditlab\\secure\\2025-10-20_firewall_audit`) accessible only to authorized audit staff.\n\nAfter completing the tests, auditors documented findings and recommendations without exposing sensitive configuration details. The audit confirmed compliance with firewall hardening standards and proper logging configurations.\n\nThis evidence illustrates that the organization ensures **audit testing activities do not compromise production systems or data**, fully conforming to the intent of **ISO 27001 Control A.8.34** — maintaining operational integrity while supporting internal audit effectiveness.\n\n",
+            "score": 0.8383650779724121,
+            "metadata": {
+              "tokens_used": {
+                "$numberLong": "389"
+              },
+              "docs": "evidences",
+              "component": "compliance",
+              "chunkId": {
+                "$numberLong": "0"
+              },
+              "cost": 0.00389,
+              "jobId": "68fa0549a25cbe788a11f3a9",
+              "cat": "content"
+            }
+          },
+          {
+            "vectorid": "019a10a4-c590-7467-b0b4-dbb41b170054",
+            "text": "#### *Evidence: Secure Handling and Masking of Test Data for ERP Upgrade Validation*\n\nBetween **October 14–16, 2025**, the QA and Development teams conducted functional and regression testing for the upcoming ERP system upgrade. To comply with **ISO 27001 A.8.33 – Test Information**, production data was **never used directly**. Instead, a **sanitized dataset** was generated using the organization’s data anonymization tool, which replaces sensitive values (names, IDs, financial records) with random placeholders.\n\nThe test dataset contained realistic but **non-identifiable** information, allowing developers to validate performance and business logic without risking exposure of personal or confidential records. The anonymization process was verified through random sampling to ensure no live data remained.\n\nAccess to the test dataset was granted only to QA team members via a **restricted S3 bucket** with version control and audit logging enabled. All data transfers occurred over encrypted channels using HTTPS and SSH protocols. No data exports or copies were permitted outside the controlled environment.\n\nAt the conclusion of testing, all temporary test datasets were securely deleted using the approved data sanitization tool, and deletion logs were recorded in the **Data Governance Register**. Documentation of the anonymization script, test configuration, and validation results was stored in the project compliance folder.\n\nThis approach provides **clear evidence of control over test information**, protecting confidentiality while maintaining testing efficiency and traceability.\n\n",
+            "score": 0.7988291382789612,
+            "metadata": {
+              "cost": 0.00401,
+              "jobId": "68fa0549a25cbe788a11f3a9",
+              "docs": "evidences",
+              "cat": "content",
+              "component": "compliance",
+              "chunkId": {
+                "$numberLong": "0"
+              },
+              "tokens_used": {
+                "$numberLong": "401"
+              }
+            }
+          }
+        ]
+      },
+      "retry": 1
+    },
+    {
+      "id": 5307,
+      "item_id": {
+        "$numberLong": "115"
+      },
+      "title": "A.5.1 - Policies for information security",
+      "framework_title": "ISO/IEC 27001:2022",
+      "description": "",
+      "type": "",
+      "framework_id": 0,
+      "ai_result": {
+        "inference": [
+          {
+            "summary": "This control mandates the establishment and implementation of information security policies to define the organization's approach to information security.",
+            "mappings": [
+              {
+                "source_type": "inferred",
+                "evidence_text": "NIST 800-53 SI-2 requires the development, documentation, and review of a system security policy. This aligns directly with ISO 27001 A.5.1's requirement for establishing and implementing information security policies, covering the same objectives of defining the organization's security posture and providing a framework for managing information security. Both controls emphasize the importance of documented policies to guide security practices and ensure consistent protection of information assets.",
+                "framework": "NIST 800-53",
+                "control_id": "SI-2",
+                "control_title": "System Security Policy",
+                "relationship": "equivalent",
+                "confidence": 0.95
+              },
+              {
+                "framework": "CIS Controls",
+                "control_id": "1.1",
+                "control_title": "Establish and Maintain an Inventory of Authorized and Unauthorized Devices",
+                "relationship": "related",
+                "confidence": 0.75,
+                "source_type": "inferred",
+                "evidence_text": "While not a direct mapping, CIS Control 1.1 indirectly relates to ISO 27001 A.5.1. Implementing policies (A.5.1) related to asset management, such as defining acceptable use, can inform how devices are managed within an organization. A comprehensive inventory is often a component of a broader security policy framework, ensuring that only authorized devices are used."
+              },
+              {
+                "source_type": "inferred",
+                "evidence_text": "SOC 2 CC6.1 mandates policies and procedures for managing the IT environment. This is a very close match to ISO 27001 A.5.1, as both require establishing documented guidelines that define how information security is managed. Policies are essential to align with the security requirements in a SOC 2 audit. A strong set of documented IT security policies, as required by both frameworks, contributes to the availability, integrity, and confidentiality of the system.",
+                "framework": "SOC 2",
+                "control_id": "CC6.1",
+                "control_title": "The entity develops and follows policies and procedures to manage its IT environment.",
+                "relationship": "equivalent",
+                "confidence": 0.9
+              }
+            ],
+            "conclusion": "ISO 27001 A.5.1's requirement for establishing and implementing information security policies is directly addressed by NIST 800-53 and SOC 2 and is related to CIS controls. These mappings reflect the need for a documented, organization-wide approach to information security, outlining the rules, guidelines, and commitment to protect information assets."
+          }
+        ],
+        "doc_base": {
+          "summary": "no similar findings found",
+          "conclusion": "No mappings are possible with the given input, as it contains only the target control description and an instruction on what to perform. No documents were provided to facilitate mapping."
+        }
+      },
+      "evidences": {
+        "findings": []
+      },
+      "retry": 1
+    },
+    {
+      "id": 5306,
+      "item_id": {
+        "$numberLong": "116"
+      },
+      "title": "A.5.2 - Information security roles and responsibilities",
+      "framework_title": "ISO/IEC 27001:2022",
+      "description": "",
+      "type": "",
+      "framework_id": 0,
+      "ai_result": {
+        "doc_base": {
+          "summary": "no similar findings found",
+          "conclusion": "No mappings are possible with the given input, as it contains only the target control description and an instruction on what to perform. No documents were provided to facilitate mapping."
+        },
+        "inference": [
+          {
+            "summary": "This outlines the importance of defining and assigning information security roles and responsibilities within an organization.",
+            "mappings": [
+              {
+                "document_id": null,
+                "confidence": 0.95,
+                "source_type": "inferred",
+                "framework": "NIST 800-53",
+                "control_id": "RA-2",
+                "control_title": "Security Roles and Responsibilities",
+                "relationship": "equivalent",
+                "similarity_score": null,
+                "evidence_text": "NIST 800-53 RA-2 directly addresses the need to define and document security roles and responsibilities. It requires organizations to assign responsibilities for various security tasks, which aligns perfectly with the intent of ISO 27001 A.5.2. This includes defining roles such as authorizing officials, system owners, and security personnel, and documenting their associated duties."
+              },
+              {
+                "framework": "CIS Controls v8",
+                "control_id": "Control 1: Inventory and Control of Enterprise Assets",
+                "control_title": "Inventory and Control of Enterprise Assets",
+                "relationship": "related",
+                "source_type": "inferred",
+                "document_id": null,
+                "similarity_score": null,
+                "confidence": 0.75,
+                "evidence_text": "While not a direct mapping, CIS Control 1 emphasizes the importance of understanding and managing assets, which inherently requires defining roles responsible for asset management. This indirectly supports the objectives of A.5.2 by establishing roles for asset ownership and protection, contributing to the overall security posture."
+              },
+              {
+                "control_id": "CC6.1 - The entity defines, documents, and communicates roles, responsibilities, and authorities to appropriate personnel.",
+                "confidence": 0.9,
+                "evidence_text": "SOC 2's CC6.1, under the Security principle, specifically mandates the definition, documentation, and communication of roles, responsibilities, and authorities. This directly aligns with the core requirements of ISO 27001 A.5.2, providing a framework for managing security tasks and ensuring accountability.",
+                "framework": "SOC 2",
+                "control_title": "The entity defines, documents, and communicates roles, responsibilities, and authorities to appropriate personnel.",
+                "relationship": "equivalent",
+                "document_id": null,
+                "similarity_score": null,
+                "source_type": "inferred"
+              }
+            ],
+            "conclusion": "A.5.2 of ISO 27001 finds strong parallels in NIST 800-53 and SOC 2, especially concerning defining security roles and assigning responsibilities.  While CIS Control 1 is related, others directly address the same core issues."
+          }
+        ]
+      },
+      "evidences": {
+        "findings": []
+      },
+      "retry": 1
+    },
+    {
+      "id": 5305,
+      "item_id": {
+        "$numberLong": "117"
+      },
+      "title": "A.5.3 - Segregation of Duties",
+      "framework_title": "ISO/IEC 27001:2022",
+      "description": "",
+      "type": "",
+      "framework_id": 0,
+      "ai_result": {
+        "doc_base": {
+          "summary": "no similar findings found",
+          "conclusion": "No mappings are possible with the given input, as it contains only the target control description and an instruction on what to perform. No documents were provided to facilitate mapping."
+        },
+        "inference": [
+          {
+            "summary": "This outlines the Segregation of Duties control, which aims to prevent conflicts of interest and reduce risks by assigning different individuals to key responsibilities.",
+            "mappings": [
+              {
+                "control_title": "Information System Component Isolation",
+                "relationship": "partial overlap",
+                "confidence": 0.8,
+                "source_type": "inferred",
+                "evidence_text": "AC-04 addresses the isolation of system components, which indirectly supports segregation of duties by limiting the scope of any single individual's access and control. This prevents a single person from having complete control, aligning with the core intent of A.5.3 to prevent unauthorized actions.",
+                "framework": "NIST 800-53",
+                "control_id": "AC-04"
+              },
+              {
+                "control_title": "Controlled Access Based on the Need to Know",
+                "relationship": "partial overlap",
+                "confidence": 0.75,
+                "source_type": "inferred",
+                "evidence_text": "Control 12, focusing on access control, aligns with the goal of segregation of duties. By enforcing need-to-know principles, access is restricted, thereby reducing the risk of a single individual gaining excessive control over sensitive processes and data. This complements A.5.3 by ensuring that individuals only have access to what they need to perform their duties.",
+                "framework": "CIS Controls v8",
+                "control_id": "Control 12"
+              },
+              {
+                "framework": "SOC 2",
+                "control_id": "CC6.1",
+                "control_title": "The entity develops and follows policies and procedures for managing access to assets",
+                "relationship": "partial overlap",
+                "confidence": 0.7,
+                "source_type": "inferred",
+                "evidence_text": "SOC 2's CC6.1 focuses on access control policies. While not explicitly segregation of duties, it requires managing access, which implies limiting the actions a single individual can take. This aligns with A.5.3's objective of preventing conflicts and unauthorized actions."
+              }
+            ],
+            "conclusion": "The mappings illustrate how segregation of duties is addressed across different frameworks, primarily through access control, system component isolation, and policies for managing access. While not directly equivalent, these controls support the core objectives of A.5.3 by limiting individual control and access to critical functions."
+          }
+        ]
+      },
+      "evidences": {
+        "findings": []
+      },
+      "retry": 1
+    },
+    {
+      "id": 5304,
+      "item_id": {
+        "$numberLong": "118"
+      },
+      "title": "A.5.4 - Management Responsibilities",
+      "framework_title": "ISO/IEC 27001:2022",
+      "description": "",
+      "type": "",
+      "framework_id": 0,
+      "ai_result": {
+        "doc_base": {
+          "summary": "no similar findings found",
+          "conclusion": "No mappings are possible with the given input, as it contains only the target control description and an instruction on what to perform. No documents were provided to facilitate mapping."
+        },
+        "inference": [
+          {
+            "summary": "Since the input is a placeholder indicating a lack of information, this response focuses on general cybersecurity principles related to information gathering and risk assessment.",
+            "mappings": [
+              {
+                "relationship": "related",
+                "confidence": 0.8,
+                "source_type": "inferred",
+                "evidence_text": "A comprehensive information security policy (as per ISO 27001, A.5.1) would require mechanisms to ensure that the organization always has the necessary information to perform its functions which includes gathering the information required for security and risk management. Without information, the organization cannot establish proper security posture.",
+                "document_id": null,
+                "framework": "ISO 27001",
+                "control_id": "A.5.1",
+                "control_title": "Policies for information security"
+              },
+              {
+                "control_title": "Risk Assessment",
+                "relationship": "related",
+                "confidence": 0.75,
+                "source_type": "inferred",
+                "evidence_text": "Risk assessment (NIST 800-53, RA-2) is a fundamental activity in cybersecurity. Risk assessment would involve identifying information requirements, potential threats, and vulnerabilities. This directly addresses the need for obtaining comprehensive information for the security posture and controls. Without information, the organization cannot perform a proper risk assessment.",
+                "document_id": null,
+                "framework": "NIST 800-53",
+                "control_id": "RA-2"
+              },
+              {
+                "source_type": "inferred",
+                "evidence_text": "Inventory and control of assets (CIS Controls 1.1) requires knowing what assets exist within the organization. This information gathering is a prerequisite to understand the organization's attack surface and to implement appropriate security measures. The asset inventory process should include gathering necessary information about each asset.",
+                "document_id": null,
+                "framework": "CIS Controls",
+                "control_id": "1.1",
+                "control_title": "Inventory and Control of Enterprise Assets",
+                "relationship": "related",
+                "confidence": 0.7
+              }
+            ],
+            "conclusion": "These controls from ISO 27001, NIST 800-53, and CIS Controls highlight the importance of understanding the information required by an organization to function securely, from policies and risk assessments to asset management."
+          }
+        ]
+      },
+      "evidences": {
+        "findings": []
+      },
+      "retry": 1
+    },
+    {
+      "id": 5303,
+      "item_id": {
+        "$numberLong": "119"
+      },
+      "title": "A.5.5 - Contact with Authorities",
+      "framework_title": "ISO/IEC 27001:2022",
+      "description": "",
+      "type": "",
+      "framework_id": 0,
+      "ai_result": {
+        "doc_base": {
+          "summary": "no similar findings found",
+          "conclusion": "No mappings are possible with the given input, as it contains only the target control description and an instruction on what to perform. No documents were provided to facilitate mapping."
+        },
+        "inference": [
+          {
+            "summary": "This outlines the necessity of maintaining communication channels and relationships with external authorities for security incident reporting and guidance, ensuring compliance.",
+            "mappings": [
+              {
+                "framework": "NIST 800-53",
+                "control_id": "SI-4",
+                "control_title": "Information System Incident Response",
+                "relationship": "partial overlap",
+                "confidence": 0.8,
+                "source_type": "inferred",
+                "evidence_text": "NIST 800-53 SI-4, particularly the parts addressing incident reporting, aligns because it mandates the reporting of security incidents to external entities, including authorities. This control implicitly addresses establishing communication channels for incident notification and seeking guidance, thus overlapping with ISO 27001 A.5.5."
+              },
+              {
+                "source_type": "inferred",
+                "evidence_text": "CIS Control 19, Incident Response Management, covers the processes for handling security incidents. While not explicitly about contact with authorities, it includes steps like incident notification. Therefore, it partially overlaps with ISO 27001 A.5.5, which mandates communication with authorities during security incidents.",
+                "framework": "CIS Controls v8",
+                "control_id": "19",
+                "control_title": "Incident Response Management",
+                "relationship": "partial overlap",
+                "confidence": 0.7
+              }
+            ],
+            "conclusion": "The mappings highlight the common theme of engaging with external bodies during security events. The NIST control focuses more on the process, while the CIS control concentrates on the management aspect of incident response. Both frameworks touch upon the need to interact with external entities, mirroring the intent of ISO 27001 A.5.5."
+          }
+        ]
+      },
+      "evidences": {
+        "findings": []
+      },
+      "retry": 1
+    }
+  ],
+  "created_at": {
+    "$numberLong": "1761774871"
+  },
+  "updated_at": {
+    "$numberLong": "1761774871"
+  },
+  "job_status": "completed",
+  "progress": 6
+}

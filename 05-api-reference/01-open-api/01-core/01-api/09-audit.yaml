@@ -1,0 +1,265 @@
+openapi: 3.0.0
+info:
+  title: grc-core-api
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /audit/template/list:
+   parameters: []
+   post:
+    summary: list
+    tags:
+      - template
+    parameters:
+      - name: token
+        in: header
+        required: false
+        example: '{{TOKEN}}'
+        schema:
+          type: string
+    responses: {}
+  /audit/template/checklist:
+    parameters: []
+    post:
+      summary: checklist
+      tags:
+        - template
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                template_id:
+                  type: integer
+                limit:
+                  type: integer
+                page:
+                  type: integer
+            example:
+              template_id: 2
+              limit: 500
+              page: 1
+  /audit/form/list:
+    parameters: []
+    post:
+      summary: list
+      tags:
+        - form
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /audit/form/type:
+    parameters: []
+    post:
+      summary: type
+      tags:
+        - form
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /audit/form/update:
+    parameters: []
+    post:
+      summary: update
+      tags:
+        - form
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /audit/item/list:
+    parameters: []
+    post:
+      summary: list
+      tags:
+        - item
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /audit/plan/add:
+    parameters: []
+    post:
+      summary: add
+      tags:
+        - plan
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                time_frequency:
+                  type: string
+                time_start:
+                  type: string
+                  format: date
+                time_end:
+                  type: string
+                  format: date
+                objective:
+                  type: string
+                scope:
+                  type: string
+                type:
+                  type: string
+                form_id:
+                  type: integer
+                framework_id:
+                  type: integer
+                object:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      auditor_id:
+                        type: integer
+                      auditor_name:
+                        type: string
+                      audit_type:
+                        type: string
+                      template_id:
+                        type: integer
+                      template_title:
+                        type: string
+            example:
+              title: AuditPlan
+              time_frequency: +1 month
+              time_start: '2024-04-16'
+              time_end: '2024-04-16'
+              objective: This is a Objective
+              scope: This is a Scope
+              type: program
+              form_id: 1
+              framework_id: 1
+              object:
+                - auditor_id: 2
+                  auditor_name: Lucas Johnson
+                  audit_type: template
+                  template_id: 2
+                  template_title: my template
+                - auditor_id: 2
+                  auditor_name: Lucas Johnson
+                  audit_type: form
+                  form_id: 2
+                  form_title: my template
+                - auditor_id: 2
+                  auditor_name: Lucas Johnson
+                  audit_type: form
+                  form_id: 2
+                  form_title: my template
+  /audit/plan/list:
+    parameters: []
+    post:
+      summary: list
+      tags:
+        - plan
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /audit/report/dashboard:
+    parameters: []
+    post:
+      summary: dashboard
+      tags:
+        - report
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /audit/report/overview:
+    parameters: []
+    post:
+      summary: overview
+      tags:
+        - report
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /audit/report/calendar:
+    parameters: []
+    post:
+      summary: calendar
+      tags:
+        - report
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /audit/report/detail:
+    parameters: []
+    post:
+      summary: detail
+      tags:
+        - report
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}

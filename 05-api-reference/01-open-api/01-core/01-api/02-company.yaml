@@ -1,0 +1,368 @@
+openapi: 3.0.0
+info:
+  title: grc-core-admin
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /company/authentication/check:
+    parameters: [ ]
+    post:
+      summary: check
+      tags:
+        - authentication
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /company/authentication/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - authentication
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /company/authentication/switch:
+    parameters: [ ]
+    post:
+      summary: switch
+      tags:
+        - authentication
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /company/authentication/refresh-token:
+    parameters: [ ]
+    post:
+      summary: refresh-token
+      tags:
+        - authentication
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+        - name: refresh-token
+          in: header
+          required: false
+          example: '{{REFRESH_TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /company/member/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - member
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /company/member/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - member
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /company/member/role:
+    parameters: [ ]
+    post:
+      summary: role
+      tags:
+        - member
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /company/member/view:
+    parameters: [ ]
+    post:
+      summary: view
+      tags:
+        - member
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /company/member/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - member
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: >-
+            eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6InVzZXItYWNjZXNzLTEta2pqdHlxeWNiNDQ5MjQycyIsInVpZCI6MSwiaWF0IjoxNjg4NTQ1MDE1LCJleHAiOjE2ODk3NTQ2MTUsInR5cGUiOiJhY2Nlc3MifQ.Mf3t6bQRrkCc_pQCqKHS8AFHKGwRj3zorq7I0s9yuGg
+          schema:
+            type: string
+      responses: { }
+  /company/profile/view:
+    parameters: [ ]
+    post:
+      summary: view
+      tags:
+        - profile
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: >-
+            eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6InVzZXItYWNjZXNzLTItbGRheWd1bnVncmVnZzMxaSIsInVpZCI6MiwiaWF0IjoxNzE3NTc3NzE2LCJleHAiOjE3MTg3ODczMTYsInR5cGUiOiJhY2Nlc3MifQ.zDtIvxSf1QpKdPjt8v8I7fAqesPX1km8bcDvfoMCeCM
+          schema:
+            type: string
+      responses: { }
+  /company/profile/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - profile
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: >-
+            eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6InVzZXItYWNjZXNzLTItbGRheWd1bnVncmVnZzMxaSIsInVpZCI6MiwiaWF0IjoxNzE3NTc3NzE2LCJleHAiOjE3MTg3ODczMTYsInR5cGUiOiJhY2Nlc3MifQ.zDtIvxSf1QpKdPjt8v8I7fAqesPX1km8bcDvfoMCeCM
+          schema:
+            type: string
+      responses: { }
+  /company/profile/setting:
+    parameters: [ ]
+    post:
+      summary: setting
+      tags:
+        - profile
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: >-
+            eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpZCI6InVzZXItYWNjZXNzLTItbmg4ejJ4NzFnNHhsMGI5YiIsInVpZCI6MiwiaWF0IjoxNzA1OTk0NzczLCJleHAiOjE3MDYwODExNzMsInR5cGUiOiJhY2Nlc3MiLCJpZGVudGl0eSI6IiIsImVtYWlsIjoiYWRtaW5AbXkuYWUiLCJuYW1lIjoiTHVjYXMgSm9obnNvbiIsImZpcnN0X25hbWUiOiJMdWNhcyIsImxhc3RfbmFtZSI6IkpvaG5zb24iLCJhdmF0YXIiOiIiLCJyb2xlcyI6WyJjb21wYW55YWRtaW4iLCJtZW1iZXIiLCJhZG1pbiJdfQ.7CaZ2VPkgVcuh0enjAEPknIUI7NbtjoQ1mlay2rDhi8
+          schema:
+            type: string
+      responses: { }
+  /company/package/current:
+    parameters: [ ]
+    post:
+      summary: current
+      tags:
+        - package
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /company/package/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - package
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /company/team/member/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - team
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /company/team/member/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - team
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                team_id:
+                  type: integer
+                user_id:
+                  type: integer
+                team_role:
+                  type: string
+            example:
+              team_id: 1
+              user_id: 2
+              team_role: Developer
+  /company/team/member/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - team
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /company/team/member/delete:
+    parameters: [ ]
+    post:
+      summary: delete
+      tags:
+        - team
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /company/team/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - team
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /company/team/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - team
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                members:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      user_id:
+                        type: integer
+                      team_role:
+                        type: string
+            example:
+              title: This is team 1
+              description: ''
+              members:
+                - user_id: 1
+                  team_role: ''
+                - user_id: 1
+                  team_role: ''
+  /company/team/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - team
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                title:
+                  type: string
+            example:
+              id: 1
+              title: VA team

@@ -1,0 +1,149 @@
+openapi: 3.0.0
+info:
+  title: grc-core-admin
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /admin/risk/add:
+    parameters: [ ]
+    post:
+      summary: add
+      tags:
+        - risk
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                company_id:
+                  type: integer
+                source:
+                  type: string
+                category_main_title:
+                  type: string
+                category_child_title:
+                  type: string
+                title:
+                  type: string
+                threat:
+                  type: string
+                vulnerability:
+                  type: string
+            example:
+              company_id: 2
+              source: ai
+              category_main_title: Human Resources Risks
+              category_child_title: Succession Planning
+              title: Challenges in transferring knowledge from retiring employees.
+              threat: Retirement of experienced staff.
+              vulnerability: Poor knowledge transfer processes.
+  /admin/risk/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - risk
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                state:
+                  type: string
+            example:
+              state: register
+  /admin/risk/status:
+    parameters: [ ]
+    post:
+      summary: status
+      tags:
+        - risk
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+            example:
+              id: 761
+  /admin/risk/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - risk
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                detail_has:
+                  type: boolean
+                detail_type:
+                  type: string
+                detail_history:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      data:
+                        type: string
+                        format: date
+                      el:
+                        type: string
+                        format: utc-millisec
+                      impact:
+                        type: string
+                        format: utc-millisec
+            example:
+              id: 5
+              detail_has: true
+              detail_type: payment
+              detail_history:
+                - data: '2024-01-20'
+                  el: '12'
+                  impact: '2'
+                - data: '2024-01-21'
+                  el: '12'
+                  impact: '4'

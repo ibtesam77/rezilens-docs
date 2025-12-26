@@ -1,0 +1,204 @@
+openapi: 3.0.0
+info:
+  title: grc-core-api
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /issue/list:
+  parameters: []
+  post:
+    summary: list
+    tags:
+      - issue
+    parameters:
+      - name: token
+        in: header
+        required: false
+        example: '{{TOKEN}}'
+        schema:
+          type: string
+    responses: {}
+    requestBody:
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              page:
+                type: integer
+              limit:
+                type: integer
+          example:
+            page: 1
+            limit: 25
+  /issue/add:
+    parameters: []
+    post:
+      summary: add
+      tags:
+        - issue
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                item_type:
+                  type: string
+                item_id:
+                  type: integer
+                framework_id:
+                  type: integer
+                title:
+                  type: string
+                description:
+                  type: string
+                highlights:
+                  type: string
+                  format: color
+                priority:
+                  type: string
+                resolution_plan:
+                  type: string
+                resolution_date:
+                  type: string
+                  format: utc-millisec
+            example:
+              item_type: task
+              item_id: 147
+              framework_id: 1
+              title: A.12.3.1 Information backup
+              description: sss
+              highlights: aaa
+              priority: low
+              resolution_plan: test test tets
+              resolution_date: '2022'
+  /issue/update:
+    parameters: []
+    post:
+      summary: update
+      tags:
+        - issue
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                task_id:
+                  type: integer
+                risk_id:
+                  type: integer
+                title:
+                  type: string
+                description:
+                  type: string
+                highlights:
+                  type: string
+                  format: color
+                priority:
+                  type: string
+                resolution_plan:
+                  type: string
+                resolution_date:
+                  type: string
+                  format: utc-millisec
+            example:
+              id: 1
+              task_id: 147
+              risk_id: 1
+              title: A.12.3.1 Information backup
+              description: sss
+              highlights: aaa
+              priority: low
+              resolution_plan: test test tets
+              resolution_date: '2022'
+  /issue/dashboard:
+    parameters: []
+    post:
+      summary: dashboard
+      tags:
+        - issue
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+            example: {}
+  /issue/task:
+    parameters: []
+    post:
+      summary: task
+      tags:
+        - issue
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                task:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      title:
+                        type: string
+                      user_id:
+                        type: integer
+                      time_due:
+                        type: string
+                        format: date
+            example:
+              id: 2
+              task:
+                - title: Task 1 for issue 1
+                  user_id: 50
+                  time_due: '2025-08-17'
+                - title: Task 2 for issue 1
+                  user_id: 50
+                  time_due: '2025-08-17'
+                - title: Task 3 for issue 1
+                  user_id: 163
+                  time_due: '2025-08-17'
+                - title: Task 4 for issue 1
+                  user_id: 168
+                  time_due: '2025-08-17'

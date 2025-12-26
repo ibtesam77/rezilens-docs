@@ -1,0 +1,72 @@
+openapi: 3.0.0
+info:
+  title: grc-core-admin
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /admin/notification/send:
+    parameters: [ ]
+    post:
+      summary: send
+      tags:
+        - notification
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                information:
+                  type: object
+                  properties:
+                    company_id:
+                      type: integer
+                    sender_id:
+                      type: integer
+                    receiver_id:
+                      type: integer
+                    type:
+                      type: string
+                    title:
+                      type: string
+                    body:
+                      type: string
+                mail:
+                  type: object
+                  properties:
+                    to:
+                      type: object
+                      properties:
+                        email:
+                          type: string
+                          format: email
+                        name:
+                          type: string
+                    subject:
+                      type: string
+                    body:
+                      type: string
+            example:
+              information:
+                company_id: 42
+                sender_id: 2
+                receiver_id: 50
+                type: info
+                title: This is a mail from DiGRC
+                body: Please check website to see information
+              mail:
+                to:
+                  email: djvoltan@gmail.com
+                  name: Hossein Farahani
+                subject: This is a mail from DiGRC
+                body: Please check website to see information

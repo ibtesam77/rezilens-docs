@@ -1,0 +1,147 @@
+openapi: 3.0.0
+info:
+  title: grc-core-api
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /ai/list:
+   parameters: []
+   post:
+    summary: list
+    tags:
+      - ai
+    parameters:
+      - name: token
+        in: header
+        required: false
+        example: '{{TOKEN}}'
+        schema:
+          type: string
+    responses: {}
+    requestBody:
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              page:
+                type: integer
+              limit:
+                type: integer
+          example:
+            page: 1
+            limit: 25
+  /ai/ask:
+    parameters: []
+    post:
+      summary: ask
+      tags:
+        - ai
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            deprecated: false
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema: {}
+            example:
+              prompt: compliance_guide
+              item_type: task
+              item_id: 3071
+              framework_id: 2
+              title: A.5.14 - Information Transfer
+              answer_type: string
+              answer_int: 100
+              answer_string: 'yes'
+              description: >-
+                To assess the quality of the provided document in relation to
+                the item "A.5.14 - Information Transfer," we will evaluate it
+                based on the criteria of Coverage, Specificity, and Alignment,
+                as well as perform a Risk Compatibility Check.
+
+
+                ### Coverage
+
+                The document appears to comprehensively cover the key aspects
+                and risks associated with information transfer. It discusses:
+
+                - Policies, procedures, and controls for secure data transfer.
+
+                - Various means of information transfer such as emails,
+                removable media, cloud services, and physical documents.
+
+                - Specific security measures like data encryption, secure
+                channels, policy compliance, access controls, and audit trails.
+
+
+                **Coverage Rating: High (90-100%)**
+
+
+                ### Specificity
+
+                The document provides specific details on how to manage and
+                secure data transfers:
+
+                - It mentions specific encryption and secure communication
+                protocols like HTTPS and SFTP.
+
+                - It outlines specific risks such as data breaches, data loss,
+                and non-compliance with regulations.
+
+                - Mitigation strategies are detailed, including implementing
+                robust encryption, using secure transfer methods, employee
+                training, and regular audits.
+
+
+                **Specificity Rating: High**
+
+
+                ### Alignment
+
+                The document aligns well with the checklist item A.5.14 -
+                Information Transfer. It addresses the main concerns of ensuring
+                the confidentiality, integrity, and availability of information
+                during transfer, which are central to the checklist item.
+
+
+                **Alignment Rating: High**
+
+
+                ### Risk Compatibility Check
+
+                1. **Data Breaches:**
+                   - **Acknowledged in Document:** Yes, the document discusses the risk of data being intercepted or stolen during transfer and mentions inadequate encryption and security vulnerabilities as potential causes.
+                   - **Effectiveness of Addressed Measures:** High, as it suggests using encryption and secure channels.
+
+                2. **Data Loss:**
+                   - **Acknowledged in Document:** Yes, the document identifies risks of data loss due to system failures or human error.
+                   - **Effectiveness of Addressed Measures:** High, with recommendations for secure handling practices and system checks.
+
+                3. **Non-compliance with Regulations:**
+                   - **Acknowledged in Document:** Yes, the risk of failing to comply with legal and regulatory requirements is explicitly mentioned.
+                   - **Effectiveness of Addressed Measures:** High, as it advises regular audits and compliance checks.
+
+                **Risk Compatibility Rating: High**
+
+
+                ### Overall Quality Assessment
+
+                The document is of high quality concerning the item A.5.14 -
+                Information Transfer. It thoroughly covers the necessary aspects
+                of information transfer security, provides specific details and
+                examples, aligns closely with the checklist item, and
+                effectively acknowledges and addresses the associated risks. The
+                document would serve as a valuable resource for organizations
+                looking to enhance their information transfer security
+                practices.
+              highlights:
+                coverage: 95
+                specificity: 95
+                alignment: 95

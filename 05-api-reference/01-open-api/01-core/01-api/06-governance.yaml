@@ -1,0 +1,160 @@
+openapi: 3.0.0
+info:
+  title: grc-core-api
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /governance/logger/activity:
+  parameters: []
+  post:
+    summary: activity
+    tags:
+      - logger
+    parameters:
+      - name: token
+        in: header
+        required: false
+        example: '{{TOKEN}}'
+        schema:
+          type: string
+    responses: {}
+  /governance/logger/user:
+    parameters: []
+    post:
+      summary: user
+      tags:
+        - logger
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /governance/project/view:
+    parameters: []
+    post:
+      summary: view
+      tags: &ref_35
+        - project
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /governance/project/list:
+    parameters: []
+    post:
+      summary: list
+      tags:
+        - project
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /governance/member/add:
+    parameters: []
+    post:
+      summary: add
+      tags:
+        - member
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                first_name:
+                  type: string
+                last_name:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                roles:
+                  type: array
+                  items:
+                    type: string
+                roles_responsibilities:
+                  nullable: true
+            example:
+              first_name: test3
+              last_name: tester3
+              email: testeraaa109@gmail.com
+              roles:
+                - companygovernancemanager
+              roles_responsibilities: null
+  /governance/add:
+    parameters: []
+    post:
+      summary: add
+      tags:
+        - governance
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /governance/update:
+    parameters: []
+    post:
+      summary: update
+      tags:
+        - governance
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /governance/list:
+    parameters: []
+    post:
+      summary: list
+      tags:
+        - governance
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            deprecated: false
+      responses: {}
+  /governance/tree:
+    parameters: []
+    post:
+      summary: tree
+      tags:
+        - governance
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}

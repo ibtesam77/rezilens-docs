@@ -1,0 +1,153 @@
+openapi: 3.0.0
+info:
+  title: grc-core-admin
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /admin/core/config/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - config
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /admin/core/config/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - config
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                allowed_size:
+                  type: string
+                allowed_upload:
+                  type: integer
+                password_has_uppercase:
+                  type: integer
+            example:
+              allowed_size: 20MB
+              allowed_upload: 1
+              password_has_uppercase: 1
+  /admin/core/signature/check:
+    parameters: [ ]
+    post:
+      summary: check
+      tags:
+        - signature
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                table:
+                  type: string
+            example:
+              table: permission_role
+  /admin/core/signature/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - signature
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                table:
+                  type: string
+                just_empty:
+                  type: integer
+                limit:
+                  type: integer
+            example:
+              table: permission_role
+              just_empty: 1
+              limit: 200
+  /admin/core/slug/update:
+    parameters: [ ]
+    post:
+      summary: update
+      tags:
+        - slug
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                table:
+                  type: array
+                  items:
+                    type: string
+                limit:
+                  type: integer
+            example:
+              table:
+                - media_storage
+                - grc_governance_inventory
+                - grc_task_inventory
+                - grc_nexus_risk
+              limit: 5000
+  /admin/core/module/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - module
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }

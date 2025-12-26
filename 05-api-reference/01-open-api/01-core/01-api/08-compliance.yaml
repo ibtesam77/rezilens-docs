@@ -1,0 +1,982 @@
+openapi: 3.0.0
+info:
+  title: grc-core-api
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'https://app-core-draft.digrc.com'
+paths:
+  /compliance/item/list:
+    parameters: [ ]
+    post:
+      summary: list
+      tags:
+        - item
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: { }
+  /compliance/plan/add:
+   parameters: []
+   post:
+    summary: add
+    tags:
+      - plan
+    parameters:
+      - name: token
+        in: header
+        required: false
+        example: '{{TOKEN}}'
+        schema:
+          type: string
+    responses: {}
+  /compliance/plan/list:
+    parameters: []
+    post:
+      summary: list
+      tags:
+        - plan
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /compliance/report/dashboard:
+    parameters: []
+    post:
+      summary: dashboard
+      tags:
+        - report
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /compliance/report/overview:
+    parameters: []
+    post:
+      summary: overview
+      tags:
+        - report
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /compliance/report/calendar:
+    parameters: []
+    post:
+      summary: calendar
+      tags:
+        - report
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses: {}
+  /compliance/report/detail:
+    parameters: []
+    post:
+      summary: detail
+      tags:
+        - report
+      parameters:
+        - name: token
+          in: header
+          required: false
+          example: '{{TOKEN}}'
+          schema:
+            type: string
+      responses:
+        '200':
+          headers:
+            Date:
+              schema:
+                type: string
+              example: Wed, 07 May 2025 06:58:01 GMT
+            Content-Type:
+              schema:
+                type: string
+              example: application/json
+            Content-Length:
+              schema:
+                type: integer
+              example: '5035'
+            Connection:
+              schema:
+                type: string
+              example: keep-alive
+            Server:
+              schema:
+                type: string
+              example: cloudflare
+            Nel:
+              schema:
+                type: string
+              example: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+            Host:
+              schema:
+                type: string
+              example: dev-core.digrc.com
+            Content-Security-Policy:
+              schema:
+                type: string
+              example: >-
+                default-src 'self'; script-src 'self' 'unsafe-inline'
+                'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self'
+                data:; font-src 'self'; connect-src 'self'; frame-ancestors
+                'none'; base-uri 'self'; form-action 'self';
+            Strict-Transport-Security:
+              schema:
+                type: string
+              example: max-age=31536000; includeSubDomains; preload
+            X-Content-Type-Options:
+              schema:
+                type: string
+              example: nosniff
+            X-Frame-Options:
+              schema:
+                type: string
+              example: DENY
+            Referrer-Policy:
+              schema:
+                type: string
+              example: no-referrer
+            Permissions-Policy:
+              schema:
+                type: string
+              example: >-
+                geolocation=(), microphone=(), camera=(), fullscreen=(),
+                payment=(), usb=(), vibrate=(), sync-xhr=()
+            X-Xss-Protection:
+              schema:
+                type: integer
+              example: 1; mode=block
+            X-Permitted-Cross-Domain-Policies:
+              schema:
+                type: string
+              example: none
+            Access-Control-Allow-Origin:
+              schema:
+                type: string
+              example: '*'
+            Access-Control-Allow-Methods:
+              schema:
+                type: string
+              example: POST, GET
+            Access-Control-Allow-Headers:
+              schema:
+                type: string
+              example: Content-Type, Authorization, token
+            Access-Control-Max-Age:
+              schema:
+                type: integer
+              example: '3600'
+            Expect-Ct:
+              schema:
+                type: string
+              example: max-age=86400, enforce
+            Cache-Control:
+              schema:
+                type: string
+              example: must-revalidate, no-cache, no-store, proxy-revalidate
+            X-Download-Options:
+              schema:
+                type: string
+              example: noopen
+            Content-Encoding:
+              schema:
+                type: string
+              example: gzip
+            Cf-Cache-Status:
+              schema:
+                type: string
+              example: DYNAMIC
+            Vary:
+              schema:
+                type: string
+              example: accept-encoding
+            Report-To:
+              schema:
+                type: string
+              example: >-
+                {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=iKANzwpjLbX9KGMfobzzUU0Y7g2TgWzBwkej8p598f4%2F%2FcZdrRKVlGpU0jltWV9fypfJ2SVix2Ebw%2Bt3N2OpLOkPYu9twAUVuB3tLBmSY%2BnGIpN28mccw3eUt8hX3CMcxgXwGJg%3D"}]}
+            CF-RAY:
+              schema:
+                type: integer
+              example: 93bed395c9115eeb-MRS
+            alt-svc:
+              schema:
+                type: string
+              example: h3=":443"; ma=86400
+          description: detail
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: boolean
+                  data:
+                    type: object
+                    properties:
+                      company:
+                        type: object
+                        properties:
+                          title:
+                            type: string
+                      plan:
+                        type: object
+                        properties:
+                          id:
+                            type: integer
+                          slug:
+                            nullable: true
+                          title:
+                            type: string
+                          type:
+                            type: string
+                          user_id:
+                            type: integer
+                          company_id:
+                            type: integer
+                          framework_id:
+                            type: integer
+                          time_create:
+                            type: integer
+                          time_update:
+                            type: integer
+                          time_start:
+                            type: integer
+                          time_end:
+                            type: integer
+                          time_frequency:
+                            type: integer
+                          status:
+                            type: integer
+                          information:
+                            type: object
+                            properties:
+                              title:
+                                type: string
+                              form_id:
+                                type: integer
+                              form_title:
+                                type: string
+                              framework_id:
+                                type: integer
+                              time_frequency:
+                                type: string
+                              auditor_id:
+                                type: integer
+                              auditor_name:
+                                type: string
+                              time_start:
+                                type: string
+                                format: date
+                              time_end:
+                                type: string
+                                format: date
+                              objective:
+                                type: string
+                              scope:
+                                type: string
+                          time_create_view:
+                            type: string
+                            format: style
+                          time_update_view:
+                            type: string
+                          time_start_view:
+                            type: string
+                            format: style
+                          time_end_view:
+                            type: string
+                          time_frequency_view:
+                            type: string
+                            format: style
+                      executive_summary:
+                        type: object
+                        properties:
+                          description:
+                            type: string
+                          key_findings:
+                            type: object
+                            properties:
+                              high_risk:
+                                type: array
+                                items:
+                                  type: string
+                              medium_risk:
+                                type: array
+                                items:
+                                  type: string
+                              low_risk:
+                                type: array
+                                items:
+                                  type: string
+                          remediation_status:
+                            type: string
+                          recommendations:
+                            type: array
+                            items:
+                              type: string
+                      compliance_overview:
+                        type: object
+                        properties:
+                          title:
+                            type: string
+                          date:
+                            type: string
+                          objective:
+                            type: array
+                            items:
+                              type: string
+                          scope:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                title:
+                                  type: string
+                                description:
+                                  type: string
+                          criteria:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                title:
+                                  type: string
+                                description:
+                                  type: string
+                                  format: style
+                          team:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                title:
+                                  type: string
+                                description:
+                                  type: string
+                                  format: style
+                          status:
+                            type: string
+                      planning_scheduling:
+                        type: object
+                        properties:
+                          compliance_plan_summary:
+                            type: array
+                            items:
+                              type: string
+                          compliance_schedule:
+                            type: object
+                            properties:
+                              planning:
+                                type: string
+                              execution:
+                                type: string
+                              review_closeout:
+                                type: string
+                              key_milestones:
+                                type: array
+                                items:
+                                  type: object
+                                  properties:
+                                    title:
+                                      type: string
+                                    description:
+                                      type: string
+                      compliance_execution:
+                        type: object
+                        properties:
+                          compliance_process:
+                            type: object
+                            properties:
+                              items:
+                                type: array
+                                items:
+                                  type: string
+                              key_activities:
+                                type: array
+                                items:
+                                  type: object
+                                  properties:
+                                    title:
+                                      type: string
+                                    description:
+                                      type: string
+                          sampling_method:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                title:
+                                  type: string
+                                description:
+                                  type: string
+                          tools_software_used:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                title:
+                                  type: string
+                                description:
+                                  type: string
+                      findings_observations:
+                        type: object
+                        properties:
+                          summary_findings:
+                            type: array
+                            items:
+                              type: string
+                              format: style
+                          risk_level_breakdown:
+                            type: object
+                            properties:
+                              high:
+                                type: string
+                              medium:
+                                type: string
+                              low:
+                                type: string
+                          issues_identified:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                risk_level:
+                                  type: string
+                                description:
+                                  type: string
+                                criteria:
+                                  type: string
+                                cause:
+                                  type: string
+                                risk:
+                                  type: string
+                                evidence:
+                                  type: string
+                                recommendation:
+                                  type: string
+                      issue_management:
+                        type: object
+                        properties:
+                          issues_category:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                title:
+                                  type: string
+                                description:
+                                  type: string
+                          remediation_status:
+                            type: object
+                            properties:
+                              open:
+                                type: string
+                              in-progress:
+                                type: string
+                              close:
+                                type: string
+                      remediation_tracking:
+                        type: object
+                        properties:
+                          remediation_plans:
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                title:
+                                  type: string
+                                responsible:
+                                  type: string
+                                Deadline:
+                                  type: string
+                                Progress:
+                                  type: string
+                          compliance_trail:
+                            type: array
+                            items:
+                              type: string
+                      review_closeout:
+                        type: object
+                        properties:
+                          compliance_conclusion:
+                            type: array
+                            items:
+                              type: string
+                          outstanding_issues:
+                            type: array
+                            items:
+                              type: string
+                          recommendations_improvement:
+                            type: array
+                            items:
+                              type: string
+                          final_sign_off:
+                            type: object
+                            properties:
+                              leader:
+                                type: string
+                              date:
+                                type: string
+                  error:
+                    type: array
+                    items: {}
+              example:
+                result: true
+                data:
+                  company:
+                    title: Dev Company
+                  plan:
+                    id: 1
+                    slug: null
+                    title: Compliance Plan
+                    type: project
+                    user_id: 2
+                    company_id: 2
+                    framework_id: 1
+                    time_create: 1714584150
+                    time_update: 1714584150
+                    time_start: 1714607999
+                    time_end: 1714607999
+                    time_frequency: 365
+                    status: 1
+                    information:
+                      title: Compliance Plan
+                      form_id: 1
+                      form_title: F1
+                      framework_id: 1
+                      time_frequency: +1 month
+                      auditor_id: 2
+                      auditor_name: Lucas Johnson
+                      time_start: '2024-05-01'
+                      time_end: '2024-05-01'
+                      objective: objective
+                      scope: Scope
+                    time_create_view: 2024/05/01 21:22:30
+                    time_update_view: 2024/05/01 21:22:30
+                    time_start_view: 2024/05/02 03:59:59
+                    time_end_view: 2024/05/02 03:59:59
+                    time_frequency_view: 1970/01/01 04:06:05
+                  executive_summary:
+                    description: >-
+                      The IT Security Compliance for ABC Bank, conducted between
+                      January 15, 2024, and February 20, 2024, was initiated to
+                      evaluate the bank’s compliance with industry standards
+                      such as ISO 27001 and the NIST Cybersecurity Framework.
+                      The primary objective was to assess the effectiveness of
+                      IT security controls, particularly focusing on encryption
+                      methods, firewall management, user access controls, and
+                      data recovery systems. 
+                                      The scope of the compliance covered core banking systems, network perimeter defenses, data centers, and disaster recovery protocols. The compliance team utilized a combination of manual reviews, interviews, and automated tools such as Nessus for vulnerability scanning and DiGRC for compliance management and evidence collection.
+                    key_findings:
+                      high_risk:
+                        - >-
+                          The most critical issue identified was the use of
+                          outdated encryption methods for sensitive customer
+                          data. This poses a significant risk of data breaches
+                          and non-compliance with industry regulations.
+                        - >-
+                          Another high-risk issue related to improper firewall
+                          configurations, which could potentially expose the
+                          bank’s network to external threats.
+                      medium_risk:
+                        - >-
+                          Issues included the lack of regular reviews of
+                          firewall rules, missing encryption on non-critical
+                          data, and outdated access control policies.
+                      low_risk:
+                        - >-
+                          These involved minor misconfigurations in the network
+                          and gaps in the physical security of backup data
+                          centers.
+                    remediation_status: >-
+                      Remediation efforts are already underway, with 5 issues in
+                      progress and 1 issue closed. The high-risk findings are
+                      being prioritized, with the encryption protocols and
+                      firewall configurations expected to be fully updated by
+                      March 2024. DiGRC is being used to track the progress of
+                      all remediation actions, ensuring accountability and
+                      timely completion.
+
+                      Conclusion
+
+                      Overall, the bank has a solid foundation in terms of IT
+                      security controls, but critical improvements are required
+                      in data encryption and firewall management. The compliance
+                      concluded that while the bank is generally compliant with
+                      IT security standards, immediate action is needed to
+                      address the high-risk vulnerabilities.
+                    recommendations:
+                      - >-
+                        Immediate implementation of AES-256 encryption for all
+                        sensitive customer data.
+                      - >-
+                        Establish a quarterly review process for firewall rules
+                        to ensure ongoing alignment with security best
+                        practices.
+                      - >-
+                        Automate monitoring of access controls to detect
+                        unauthorized access attempts in real-time.
+                      - >-
+                        Conduct regular security awareness training for IT staff
+                        to enhance familiarity with evolving cybersecurity
+                        threats.
+                  compliance_overview:
+                    title: IT Security compliance for ABC Bank
+                    date: January 15, 2024 – February 20, 2024
+                    objective:
+                      - >-
+                        The primary objective of this compliance is to evaluate
+                        the effectiveness of ABC Bank s IT security controls in
+                        safeguarding its information assets. The compliance
+                        seeks to ensure that the bank is compliant with industry
+                        standards such as ISO 27001 and the NIST Cybersecurity
+                        Framework, while identifying any potential
+                        vulnerabilities or gaps in the security framework.
+                      - >-
+                        The compliance also aims to assess the bank’s ability to
+                        detect, respond to, and recover from cybersecurity
+                        incidents.
+                      - >-
+                        Furthermore, the compliance will verify whether the
+                        existing IT controls are adequate to prevent
+                        unauthorized access to sensitive data and ensure that
+                        access is appropriately monitored and managed.
+                    scope:
+                      - title: Core Banking Systems
+                        description: >-
+                          The central financial systems handling sensitive
+                          customer and transaction data.
+                      - title: Firewall Configurations
+                        description: >-
+                          Perimeter defenses and firewall rules that safeguard
+                          the internal network from external threats.
+                      - title: User Access Controls
+                        description: >-
+                          Procedures for managing access privileges to sensitive
+                          data and systems, particularly for high-privilege
+                          users.
+                      - title: Data Centers
+                        description: >-
+                          Physical security and environmental controls at the
+                          bank s primary and backup data centers.
+                      - title: Backup and Disaster Recovery
+                        description: >-
+                          Evaluation of the bank’s backup mechanisms, data
+                          recovery plans, and overall business continuity
+                          preparedness.
+                    criteria:
+                      - title: ISO 27001
+                        description: >-
+                          (Information Security Management System): To assess
+                          the robustness of the bank’s information security
+                          management practices.
+                      - title: NIST Cybersecurity Framework
+                        description: >-
+                          To evaluate the banks cybersecurity controls and
+                          alignment with industry best practices for
+                          identifying, protecting, detecting, and responding to
+                          cybersecurity risks.
+                    team:
+                      - title: Demo1
+                        description: >-
+                          Lead compliance officer (Cybersecurity Specialist):
+                          Oversaw the entire compliance process, ensuring
+                          alignment with ISO 27001 and NIST frameworks.
+                      - title: Demo2
+                        description: >-
+                          IT compliance officer (Access Management Specialist):
+                          Focused on reviewing user access controls and
+                          privileged user accounts.
+                      - title: Demo3
+                        description: >-
+                          Security Specialist (Firewall & Network Security):
+                          Conducted the technical analysis of firewall
+                          configurations and network security protocols.
+                    status: Completed as of February 20, 2024.
+                  planning_scheduling:
+                    compliance_plan_summary:
+                      - >-
+                        The compliance was planned as part of ABC Bank s annual
+                        IT security compliance checks. Following the Central
+                        Bank s latest recommendations, this year s compliance
+                        placed significant emphasis on encryption standards and
+                        firewall management. A thorough review of access control
+                        policies and business continuity procedures was also
+                        prioritized.
+                      - >-
+                        The DiGRC platform was used for scheduling compliance
+                        tasks, assigning responsibilities, and tracking the
+                        progress of various activities. Notifications were sent
+                        to responsible parties, ensuring timely execution of all
+                        compliance phases.
+                    compliance_schedule:
+                      planning: January 10 – January 14, 2024
+                      execution: January 15 – February 10, 2024
+                      review_closeout: February 11 – February 20, 2024
+                      key_milestones:
+                        - title: Initial Risk Assessment
+                          description: >-
+                            Completed by January 16, 2024. This step involved
+                            identifying key risk areas based on historical
+                            compliance data and risk reports.
+                        - title: Vulnerability Scanning
+                          description: >-
+                            Conducted on January 18, 2024, using Nessus to scan
+                            for potential vulnerabilities in the bank s IT
+                            systems.
+                        - title: Penetration Testing
+                          description: >-
+                            January 20 – January 24, 2024. A simulated attack
+                            was conducted on the bank’s internet-facing systems
+                            to identify potential entry points for attackers.
+                        - title: Firewall Policy Review
+                          description: >-
+                            Completed by January 29, 2024. This involved
+                            reviewing all firewall rules, looking for outdated
+                            rules, and assessing their alignment with best
+                            practices.
+                  compliance_execution:
+                    compliance_process:
+                      items:
+                        - >-
+                          The compliance process involved both manual and
+                          automated methods. Interviews were conducted with key
+                          IT staff to understand the current security posture
+                          and control implementations. Automated tools, such as
+                          Nessus, were used for vulnerability scanning and
+                          penetration testing.
+                        - >-
+                          On-site inspections were carried out at the primary
+                          and backup data centers to evaluate the physical and
+                          environmental controls in place. Access logs were also
+                          reviewed to verify compliance with the principle of
+                          least privilege, ensuring that only authorized
+                          personnel had access to sensitive systems and data.
+                        - >-
+                          DiGRC's compliance management module was used to log
+                          compliance activities, capture evidence, and manage
+                          the workflow from task initiation to completion.
+                          Real-time tracking ensured that any delays or issues
+                          were promptly addressed.
+                      key_activities:
+                        - title: Interviews
+                          description: >-
+                            Conducted with the IT Security Manager, Network
+                            Administrator, and Compliance Officer to gather
+                            information on current security practices.
+                        - title: Technical Analysis
+                          description: >-
+                            An in-depth technical review of firewall rules and
+                            configurations was conducted to ensure they were up
+                            to date and aligned with industry standards.
+                        - title: Log Review
+                          description: >-
+                            User access logs were analyzed to detect any
+                            anomalies or unauthorized access attempts.
+                        - title: Backup & Recovery Evaluation
+                          description: >-
+                            Backup systems and disaster recovery plans were
+                            reviewed to ensure that data could be restored
+                            quickly and accurately in case of an incident.
+                    sampling_method:
+                      - title: Firewall Logs
+                        description: >-
+                          30% of total logs from January to December 2023 were
+                          randomly sampled to ensure representative coverage
+                      - title: User Access Controls
+                        description: >-
+                          20% of privileged user accounts were randomly selected
+                          for compliance. These accounts were reviewed to ensure
+                          proper segregation of duties and adherence to the
+                          bank’s access policies.
+                      - title: Penetration Testing
+                        description: >-
+                          The bank’s online banking platform and core banking
+                          system were selected for testing based on their
+                          exposure to external threats
+                    tools_software_used:
+                      - title: DiGRC Compliance Module
+                        description: >-
+                          Managed the entire compliance process, from planning
+                          and execution to review and closeout.
+                      - title: Nessus
+                        description: >-
+                          Used for vulnerability scanning and identifying
+                          potential weaknesses in the bank’s network and
+                          applications.
+                      - title: Splunk
+                        description: >-
+                          Employed for log analysis and real-time monitoring of
+                          firewall and access control activities.
+                  findings_observations:
+                    summary_findings:
+                      - >-
+                        A total of 10 findings were identified during the
+                        compliance. These findings were categorized into three
+                        levels based on their severity: 2 high-risk, 4
+                        medium-risk, and 4 low-risk findings. The high-risk
+                        findings were related to outdated encryption protocols
+                        and inadequate firewall configurations.
+                    risk_level_breakdown:
+                      high: >-
+                        2 issues (Critical to business operations and require
+                        immediate remediation)
+                      medium: >-
+                        4 issues (Moderate risk, but require remediation to
+                        avoid escalation)
+                      low: 4 issues (Minor risk, can be addressed in the long term)
+                    issues_identified:
+                      - risk_level: High
+                        description: Inadequate encryption for sensitive customer data.
+                        criteria: ISO 27001 Control A.10.1 - Cryptographic controls
+                        cause: >-
+                          Encryption protocols had not been updated in the last
+                          two years, and current encryption methods did not meet
+                          the latest security standards
+                        risk: >-
+                          Unauthorized access to sensitive customer data could
+                          result in regulatory fines, reputational damage, and
+                          financial loss
+                        evidence: >-
+                          Encryption reports from the core banking system showed
+                          that customer data was still being encrypted using an
+                          outdated method (SHA-1).
+                        recommendation: >-
+                          Implement AES-256 encryption across all customer
+                          databases immediately. Update encryption policies to
+                          require annual reviews and updates to encryption
+                          algorithms.
+                      - risk_level: Medium
+                        description: >-
+                          Firewall rules are outdated, exposing the network to
+                          vulnerabilities.
+                        criteria: NIST Cybersecurity Framework - Protect (PR.AC-1).
+                        cause: >-
+                          Lack of a regular process for reviewing and updating
+                          firewall rules.
+                        risk: >-
+                          Outdated firewall rules increase the risk of
+                          unauthorized access to the bank’s network.
+                        evidence: >-
+                          Firewall configuration logs from January 2023
+                          indicated that over 30% of the rules were not aligned
+                          with current best practices.
+                        recommendation: >-
+                          Implement a regular review process for firewall rules,
+                          with automated alerts for outdated or obsolete rules.
+                          Ensure that firewall rules are reviewed and updated at
+                          least quarterly.
+                  issue_management:
+                    issues_category:
+                      - title: IT Infrastructure
+                        description: >-
+                          6 issues (2 high-risk, 2 medium-risk, 2 low-risk).
+                          These include outdated encryption methods, firewall
+                          misconfigurations, and vulnerabilities in network
+                          security.
+                      - title: Data Security
+                        description: >-
+                          4 issues (1 high-risk, 2 medium-risk, 1 low-risk).
+                          These include improper data access controls and
+                          missing encryption on certain sensitive data
+                          repositories.
+                    remediation_status:
+                      open: >-
+                        4 issues (1 high, 2 medium, 1 low). These are currently
+                        being worked on with defined timelines for resolution.
+                      in-progress: >-
+                        5 issues (1 high, 2 medium, 2 low). Corrective actions
+                        are being implemented, and progress is being tracked in
+                        DiGRC.
+                      close: >-
+                        1 issue (low risk). This was related to the physical
+                        security of the backup data center, which has already
+                        been addressed through improved access controls and
+                        monitoring.
+                  remediation_tracking:
+                    remediation_plans:
+                      - title: Encryption Policies
+                        responsible: IT Security Manager
+                        Deadline: March 15, 2024
+                        Progress: >-
+                          50% complete. New encryption protocols are being
+                          implemented across all systems, with a full rollout
+                          expected by the deadline
+                      - title: Firewall Rules Update
+                        responsible: Network Operations Manager
+                        Deadline: February 28, 2024
+                        Progress: >-
+                          40% complete. The review of existing firewall rules
+                          has started, and outdated rules are being replaced
+                          with new configurations.
+                    compliance_trail:
+                      - >-
+                        All remediation actions are being tracked in DiGRC. Each
+                        task is assigned to a responsible party, and progress is
+                        updated weekly. The compliance trail feature captures
+                        all activities related to issue identification,
+                        resolution, and follow-up, ensuring full accountability
+                        and traceability.
+                  review_closeout:
+                    compliance_conclusion:
+                      - >-
+                        The compliancecompliance successfully identified key
+                        areas where improvements are necessary to enhance the
+                        bank’s IT security posture. While many controls are
+                        functioning as intended, the findings related to
+                        encryption and firewall management represent critical
+                        vulnerabilities that must be addressed immediately to
+                        mitigate potential risks.
+                    outstanding_issues:
+                      - >-
+                        issues remain open, including one high-risk issue
+                        related to outdated encryption methods.
+                    recommendations_improvement:
+                      - >-
+                        Establish an annual review cycle for encryption methods,
+                        firewall configurations, and access control policies to
+                        ensure ongoing compliance with the latest standards.
+                      - >-
+                        Implement automated monitoring tools for real-time
+                        detection of firewall misconfigurations and other
+                        security vulnerabilities.
+                      - >-
+                        Conduct regular security awareness training for IT staff
+                        to ensure familiarity with new cybersecurity threats and
+                        best practices.
+                    final_sign_off:
+                      leader: Hossein AF
+                      date: May 7, 2025
+                error: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                plan_id:
+                  type: integer
+            example:
+              plan_id: 1
